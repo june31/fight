@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
@@ -21,6 +22,7 @@ public class Lii extends ArrayList<II> {
 	public Lii() { super(); }
 	public Lii(int capacity) { super(capacity); }
 	public Lii(Iterable<II> it) { for (II p: it) add(p); }
+	public Lii(Map<Integer, Integer> m) { for (var e: m.entrySet()) add(new II(e.getKey(), e.getValue())); }
 	public Lii(II[] t) { for (II i: t) add(i); }
 	public Lii(int n, IntFunction<II> o) { for (int i = 0; i < n; i++) add(o.apply(i)); }
 	
