@@ -1,6 +1,7 @@
 package tools.enumeration.any;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
@@ -17,6 +18,10 @@ public class MixAny<A> implements Iterable<List<A>> {
 		l = list;
 		n = list.size();
 		max = 1 << n;
+	}
+
+	public MixAny(A[] tab) {
+		this(Arrays.asList(tab));
 	}
 
 	@Override

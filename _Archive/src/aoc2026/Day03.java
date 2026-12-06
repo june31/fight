@@ -25,7 +25,7 @@ public class Day03 {
 		S.score();
 
 		// Star 2
-		S.set(0);
+		S.clear();
 		for (int l=0; l<map.length; l++) {
 			for (int c=0; c<map[0].length; c++) {
 				if (map[l][c] == '#') {

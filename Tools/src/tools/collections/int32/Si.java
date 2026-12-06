@@ -13,7 +13,14 @@ public class Si extends TreeSet<Integer> {
 		for (int i : t) s.add(i);
 		return s;
 	}
+	
 	public void add(char c) {
 		add((int) c);
+	}
+	
+	public int sum() {
+		int s = 0;
+		for (int i: this) s += i;
+		return s; 
 	}
 }

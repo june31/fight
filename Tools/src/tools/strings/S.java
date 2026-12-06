@@ -196,6 +196,10 @@ public class S {
 		score = l;
 	}
 
+	public static void clear() {
+		score = 0;
+	}
+
 	public static void score() {
 		System.out.println(score);
 	}

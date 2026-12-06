@@ -224,8 +224,16 @@ public class Node {
 	public boolean isLinkedTo(Node node) {
 		return links.contains(node);
 	}
-	
-	public static Object dist(Node start, Node end) {
+
+	public static int dist(String start, String end) {
+		return dist(Node.get(start), Node.get(end));
+	}
+
+	public static int dist(int start, int end) {
+		return dist(Node.get(start), Node.get(end));
+	}
+
+	public static int dist(Node start, Node end) {
 		for (Node n: all) n.$ = -1;
 		Queue<Node> queue = new LinkedList<>();
         queue.add(start);
