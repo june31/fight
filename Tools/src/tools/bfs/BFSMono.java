@@ -25,21 +25,22 @@ public final class BFSMono extends BFSMonoBase {
 		found = true;
 		scanned = 0;
 		id = s;
+		backtrack[s] = -1; // Before the end test, so that shortestPath works if start is the end.
 		if (endCondition.getAsBoolean()) return 0;
 		scanned = 1;
-		backtrack[s] = -1;
 		turn = 1;
 		
 		while (true) {
 			for (int i = 0; i < current.size(); i++) {
-				id = current.get(i);
-				List<IntSupplier> curMoves = moves.get(id);
+				int from = current.get(i);
+				List<IntSupplier> curMoves = moves.get(from);
 				for (IntSupplier ism: curMoves) {
 					int id2 = ism.getAsInt();
 					int back = backtrack[id2];
 					if (back != 0) continue;
-					backtrack[id2] = USED_BIT | id; 
+					backtrack[id2] = USED_BIT | from;
 					scanned++;
+					id = id2; // The end condition applies to the node just reached.
 					if (endCondition.getAsBoolean()) return turn;
 					next.add(id2);
 				}

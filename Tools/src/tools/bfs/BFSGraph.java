@@ -24,7 +24,7 @@ public final class BFSGraph {
 
 	public BFSGraph end(Node e) { end = () -> n2 == e; return this; }
 	public BFSGraph end(BooleanSupplier bs) { end = bs; return this; }
-	public BFSGraph move(BooleanSupplier bs) { end = bs; return this; }
+	public BFSGraph move(BooleanSupplier bs) { moveCondition = bs; return this; }
 	
 	public BFSGraph reach(Node s, Node e) { end(e); return diffuse(s); }
 	public BFSGraph diffuse(Node s) {
@@ -32,14 +32,14 @@ public final class BFSGraph {
 		backTrack.clear();
 		depth = 0;
 		n1 = n2 = s;
+		found = true;
+		scanned = 1;
 		if (end.getAsBoolean()) return this; 
 		workNodes[0] = new Ln();
 		workNodes[0].add(s);
 		workNodes[1] = new Ln();
 		int current = 0;
 		int next = 1;
-		found = true;
-		scanned = 1;
 		
 		while (true) {
 			for (Node node1: workNodes[current]) {

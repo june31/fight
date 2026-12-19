@@ -156,9 +156,10 @@ public abstract class BFS2DBase<T> {
 	// This includes the start and the end. The order is start -> end.
 	public Lp shortestPath() { return shortestPath(l2, c2); }
 	public Lp shortestPath(Pos p) { return shortestPath(p.l, p.c); }
+	// Returns null if (l, c) has not been reached by the last diffusion.
 	public Lp shortestPath(int l, int c) {
-		if (!found) return null;
-		long bt = backtrack[l * colNb + c];
+		if (backtrack[l * colNb + c] == 0) return null;
+		long bt;
 		Lp track = new Lp();
 		do {
 			track.add(new Pos(l, c));

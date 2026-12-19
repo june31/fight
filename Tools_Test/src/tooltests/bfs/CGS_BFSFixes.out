@@ -1,0 +1,11 @@
+BFS full diffusion, path to (2,3): [(0:0), (0:1), (0:2), (0:3), (1:3), (2:3)]
+BFS unreachable (3,4): null
+BFS2D reach: [(0:0), (0:1), (0:2), (1:2), (2:2)]
+BFS2DWExt cost to (2,3): 5, found=true
+BFS2DWExt to (3,4): found=false
+BFS3D 2x2x5 distance: 4, found=true
+BFSGraph avoiding g1: 4 nodes
+BFSMono 0->3: 3, found=true, path=[0, 1, 2, 3]
+BFSWMono 0->3: moves=2, cost=2, path=[0, 2, 3]
+BFSWGraph graph 0 cost: 6, path length: 3
+BFSWGraph graph 1 cost: 6, path length: 3

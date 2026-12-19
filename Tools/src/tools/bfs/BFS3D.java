@@ -92,17 +92,17 @@ public class BFS3D {
 		y2 = startY;
 		z2 = startZ;
 		v2 = t[startX * yzNb + startY * zNb + startZ];
+		t[startX * yzNb + startY * zNb + startZ] = v2 | RESERVED; // Before the end test, so that backTrack works if start is the end.
 		if (endCondition.getAsBoolean()) return 0;
-		if (testStart && !move.getAsBoolean()) return 0;
+		if (testStart && !move.getAsBoolean()) { found = false; return 0; }
 		scanned = 1;
-		t[startX * yzNb + startY * zNb + startZ] = v2 | RESERVED;
 		
 		Loop: while (true) {
 			for (int i = 0; i < oldN; i++) {
 				x1 = workXs[oldStart | i];
 				y1 = workYs[oldStart | i];
 				z1 = workZs[oldStart | i];
-				v1 = t[x1 * yzNb + y1 * zNb + z1];
+				v1 = t[x1 * yzNb + y1 * zNb + z1] & ~(RESERVED * 7);
 				x2 = x1 + 1;
 				y2 = y1;
 				z2 = z1;
@@ -136,7 +136,7 @@ public class BFS3D {
 	}
 
 	private boolean check(int info) {
-		if (x2 < 0 || x2 >= xNb || y2 < 0 || y2 >= yNb || z2 < 0 || z2 >= xNb) return false;
+		if (x2 < 0 || x2 >= xNb || y2 < 0 || y2 >= yNb || z2 < 0 || z2 >= zNb) return false;
 		v2 = t[x2 * yzNb + y2 * zNb + z2];
 		if ((v2 & (RESERVED * 7)) != 0 || !moveCondition.getAsBoolean()) return false;
 		scanned++;
@@ -151,7 +151,7 @@ public class BFS3D {
 	
 	public List<Pos3> backTrack(Pos3 p) { return backTrack(p.x, p.y, p.z); }
 	public List<Pos3> backTrack(int x, int y, int z) {
-		if (!found) return null;
+		if ((t[x * yzNb + y * zNb + z] & (RESERVED * 7)) == 0) return null; // Not reached by the last diffusion
 		List<Pos3> track = new ArrayList<>();
 		while (x != startX || y != startY || z != startZ) {
 			track.add(new Pos3(x, y, z));

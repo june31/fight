@@ -27,7 +27,7 @@ public class CGS_BFSGraph_HexMaze2 {
 		nodes = new Node[L][C];
 		Ln graph = new Ln();
 		Table.forEach(map, (l, c) -> {
-			nodes[l][c] = new Node(c, l, l * L + c);
+			nodes[l][c] = new Node(c, l, l * C + c);
 		    graph.add(nodes[l][c]);
 		});
 		linkConditions = new byte[graph.size()][graph.size()];
@@ -95,7 +95,7 @@ public class CGS_BFSGraph_HexMaze2 {
 			Node n2 = shortestPath.get(i + 1);
 			int dl = n2.y - n1.y;
 			int dc = n2.x - n1.x;
-			if (dc == 0) dc = (n2.l) % 2 == 1 ? 1 : -1;
+			if (dc == 0) dc = n2.y % 2 == 1 ? 1 : -1;
 			if (dc > 0) Out.space(dl < 0 ? "UR" : (dl > 0 ? "DR" : "R"));
 			else Out.space(dl < 0 ? "UL" : (dl > 0 ? "DL" : "L"));
 		}

@@ -60,7 +60,7 @@ public final class BFS2D {
 		workLines = new int[2 * mid];
 	}
 
-	public Lp reach(Pos s, Pos e) { moveCondition = () -> l2 == e.l && c2 == e.c; diffuse(s.l, s.c); return shortestPath(e); }
+	public Lp reach(Pos s, Pos e) { endCondition = () -> l2 == e.l && c2 == e.c; diffuse(s.l, s.c); return shortestPath(e); }
 	public BFS2D diffuse(int s) { Pos p = Table.find(tab, s); return diffuse(p); }
 	public BFS2D diffuse(Pos s) { return diffuse(s.l, s.c); }
 	public BFS2D diffuse(int startLine, int startCol) {
@@ -81,10 +81,10 @@ public final class BFS2D {
 		l2 = startLine;
 		c2 = startCol;
 		v2 = t[startLine * colNb + startCol];
+		t[startLine * colNb + startCol] = v2 | USED_BIT; // Before the end test, so that shortestPath works if start is the end.
 		if (firstEffect) sideEffect.run();
 		if (endCondition.getAsBoolean()) return this;
 		scanned = 1;
-		t[startLine * colNb + startCol] = v2 | USED_BIT;
 		turn = 1;
 		
 		Loop: while (true) {
