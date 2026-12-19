@@ -11,27 +11,27 @@ class CGS_7 {
 		/*
 		WITH RECURSIVE modPow(base, exponent, modulus, result, mid) AS (
   SELECT 
-    CAST(e.ENCRYPTEDMESSAGE AS BIGINT) AS base, -- Supposons que 'encryptedMessage' est de type numérique compatible
+    CAST(e.ENCRYPTEDMESSAGE AS BIGINT) AS base, -- Supposons que 'encryptedMessage' est de type numÃ©rique compatible
     CAST(p.D AS BIGINT) AS exponent, -- La colonne D de PrivateKeys pour l'exposant
     CAST(k.N AS BIGINT) AS modulus, -- La colonne N de PublicKeys pour le modulus
-    CAST(1 AS BIGINT) AS result, -- Initialise le résultat à 1
+    CAST(1 AS BIGINT) AS result, -- Initialise le rÃ©sultat Ã  1
     e.MESSAGEINDEX as mid
   FROM EncryptedMessages e
   CROSS JOIN PrivateKeys p
   CROSS JOIN PublicKeys k
   UNION ALL
   SELECT 
-    (base * base) % modulus AS base, -- Mise à jour correcte de la base
-    exponent / 2 AS exponent, -- Réduit l'exposant de moitié
-    modulus, -- Le modulus reste inchangé
+    (base * base) % modulus AS base, -- Mise Ã  jour correcte de la base
+    exponent / 2 AS exponent, -- RÃ©duit l'exposant de moitiÃ©
+    modulus, -- Le modulus reste inchangÃ©
     CASE
       WHEN exponent % 2 = 1 THEN (result * base) % modulus ELSE result
-    END AS result, -- Calcul du résultat intermédiaire
+    END AS result, -- Calcul du rÃ©sultat intermÃ©diaire
     mid,
   FROM modPow
   WHERE exponent > 0
 )
--- Sélection des résultats finaux avec result < 256 pour identifier les caractères ASCII valides
+-- SÃ©lection des rÃ©sultats finaux avec result < 256 pour identifier les caractÃ¨res ASCII valides
 SELECT mid as MESSAGEINDEX, CHAR(mp.result) AS DECRYPTED
 FROM modPow mp
 WHERE exponent = 0 AND result < 256

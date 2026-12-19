@@ -25,7 +25,7 @@ public class CGS_Strobogrammatic_palindrome_count {
 	}
 
 	private static long exactNbDigits(String s, boolean first) {
-		// first: le premier chiffre ne peut être zéro, sauf en cas de récursion.
+		// first: le premier chiffre ne peut Ãªtre zÃ©ro, sauf en cas de rÃ©cursion.
 		if (s.isEmpty()) return 1;
 		int i = s.charAt(0) - '0';
 		if (s.length() == 1) {

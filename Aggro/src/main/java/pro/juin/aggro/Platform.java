@@ -1,31 +1,56 @@
 package pro.juin.aggro;
 
-import java.io.File;
+import java.util.List;
+import java.util.function.Supplier;
+
+import pro.juin.aggro.plugins.CodeChef;
+import pro.juin.aggro.plugins.CodinGamePlayer;
+import pro.juin.aggro.plugins.CodinGameSolution;
+import pro.juin.aggro.plugins.Default;
+import pro.juin.aggro.plugins.Isograd;
 
 public abstract class Platform extends AggroCommon {
 
 	/**
-	 * Retrieve current platform
+	 * All known plugins. To support a new competition site, create a Platform subclass
+	 * in the plugins package and add it here.
 	 */
-	public static void process() {
-		File pluginDir = new File("src/main/java/pro/juin/aggro/plugins");
-		if (!pluginDir.isDirectory()) fail("Could not find the plugin dir: " + pluginDir.getAbsolutePath());
-		for (String pluginFileName : pluginDir.list()) {
-			try {
-				Class<?> clazz = Class.forName("pro.juin.aggro.plugins." + pluginFileName.substring(0, pluginFileName.length() - 5));
-				Platform plugin = (Platform) clazz.getConstructor().newInstance();
-				if (plugin.isCompatible(mainClassInitialName)) {
-					if (platform != null) {
-						fail(mainClassInitialName + " class is compatible with 2 plugins: " + platform.getName() + " and " + plugin.getName() + ".");
-					}
-					platform = plugin;
+	private static final List<Supplier<Platform>> PLUGINS = List.of(
+			CodeChef::new,
+			CodinGamePlayer::new,
+			CodinGameSolution::new,
+			Default::new,
+			Isograd::new);
+
+	/**
+	 * Retrieve the platform compatible with the main class name.
+	 *
+	 * @param mainClassName the main class name, such as "CGS_Foo"
+	 * @return the platform
+	 */
+	public static Platform detect(String mainClassName) {
+		Platform platform = null;
+		for (Supplier<Platform> supplier : PLUGINS) {
+			Platform plugin = supplier.get();
+			if (plugin.isCompatible(mainClassName)) {
+				if (platform != null) {
+					fail(mainClassName + " class is compatible with 2 plugins: " + platform.getName() + " and " + plugin.getName() + ".");
 				}
-			} catch (Exception ex) {
-				fail("Could not instantiate plugin: " + pluginFileName + ".", ex);
+				platform = plugin;
 			}
 		}
-		if (platform == null) fail("No plugin is compatible with " + mainClassInitialName + " class.");
-		System.out.println(mainClassInitialName + ": " + platform.getName() + " platform detected");
+		if (platform == null) fail("No plugin is compatible with " + mainClassName + " class.");
+		return platform;
+	}
+
+	/**
+	 * Return true if a plugin is compatible with the main class name.
+	 *
+	 * @param mainClassName the main class name, such as "CGS_Foo"
+	 * @return true if exactly one plugin is compatible
+	 */
+	public static boolean isSupported(String mainClassName) {
+		return PLUGINS.stream().filter(s -> s.get().isCompatible(mainClassName)).count() == 1;
 	}
 
 	/**

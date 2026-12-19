@@ -26,7 +26,7 @@ public class SolverTest {
 				{ 36, 6, 1 }
 		};
 		
-		// Singulière
+		// SinguliÃ¨re
 		Table.println(Solver.invert(in1));
 
 		System.out.println();

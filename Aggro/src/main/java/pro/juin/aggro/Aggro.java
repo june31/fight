@@ -1,21 +1,21 @@
 package pro.juin.aggro;
 
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
 import java.io.File;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import pro.juin.aggro.compressor.Compressor;
 
@@ -23,171 +23,190 @@ public class Aggro extends AggroCommon {
 
 	static boolean COMPRESS = true; // Set to false if compression fails
 
-	private static final String HEADER = "// Auto-aggregated code. See https://github.com/june31/fight for details - " + new Date() + "\n\n";
 	private static final String LAST_UNIT_FILENAME = "AggroClass.txt";
 
-	public static void main(String[] args) throws UnsupportedEncodingException {
-		checkArgs(args);
+	private static final String USAGE = """
+			Usage: Aggro <selected file>
+			The selected file is a main class (name with a '_' sign, such as CGS_Foo.java), or its input
+			file (CGS_Foo.txt). Any other file means "the last aggregated main class".
+			The working directory shall be the Aggro project (it contains aggro.properties).
+			See README.md for the Eclipse configuration (F12 key).
+			""";
+
+	/**
+	 * Result of an aggregation.
+	 *
+	 * @param contents the target source code
+	 * @param platform the detected platform
+	 * @param className the target class name, such as "Solution"
+	 * @param packageName the target package name, or null for the default package
+	 */
+	public record Result(String contents, Platform platform, String className, String packageName) {
+		public String qualifiedClassName() {
+			return packageName == null ? className : packageName + '.' + className;
+		}
+	}
+
+	public static void main(String[] args) {
+		try {
+			if (args.length != 1) fail(USAGE);
+			AggroProperties.init();
+			Path mainFile = resolveMainFile(args[0]);
+			Result result = generate(mainFile);
+			System.out.println(mainFile.getFileName() + ": " + result.platform().getName() + " platform detected");
+			System.out.println("Target source successfully generated" + (COMPRESS ? " and compressed" : "")
+					+ " (" + (int) Math.ceil(result.contents().length() / 1024d) + " KB)");
+
+			if (result.platform().clipboardMode()) {
+				String method = SystemClipboard.copy(result.contents());
+				if (method != null) System.out.println("Target source copied to clipboard (" + method + ").");
+			}
+
+			Path output = AggroProperties.getOutputDir().toPath().resolve(result.className() + ".java");
+			try {
+				Files.writeString(output, result.contents());
+				System.out.println("Target source saved to " + output.toAbsolutePath().normalize() + ".");
+			} catch (IOException ex) {
+				fail("Target source could not be saved to " + output + ".", ex);
+			}
+		} catch (AggroException ex) {
+			System.err.println(ex.getMessage());
+			System.exit(-1);
+		}
+	}
+
+	/**
+	 * Aggregate a main class with its sibling classes and the tools it depends on.
+	 * This method has no side effect (no clipboard, no file written).
+	 *
+	 * @param mainFile the main class source file
+	 * @return the aggregation result
+	 * @throws AggroException if the aggregation fails
+	 */
+	public static Result generate(Path mainFile) {
 		AggroProperties.init();
-		manageArgs(args);
-		Platform.process();
+		String fileName = mainFile.getFileName().toString();
+		if (!fileName.endsWith(".java")) fail(mainFile + " is not a Java file.");
+		String mainClassName = fileName.substring(0, fileName.length() - ".java".length());
+		Platform platform = Platform.detect(mainClassName);
+		Unit.Context context = new Unit.Context(mainClassName, platform);
 
-		// Scan main sources.
-		List<Unit> sources = scan(mainSourceDir);
-		if (Unit.main == null) fail(mainClassInitialName + " main class not found.");
-
-		// Scan tool sources.
-		List<Unit> tools = new ArrayList<>();
-		for (File toolDir : AggroProperties.getToolDirectories()) tools.addAll(scan(toolDir));
-
-		Map<String, Unit> longNameToUnit = new HashMap<>();
-		for (Unit unit : tools) {
-			longNameToUnit.put(unit.pack + '.' + unit.className, unit);
+		// Main sources: the main class, then the classes of its directory (except those with a '_' sign).
+		List<Unit> sources = new ArrayList<>();
+		sources.add(new Unit(mainFile, Unit.Kind.MAIN, context));
+		for (Path path : javaFiles(mainFile.getParent())) {
+			if (path.equals(mainFile) || path.getFileName().toString().contains("_")) continue;
+			sources.add(new Unit(path, Unit.Kind.SIBLING, context));
 		}
 
-		StringBuilder importBuilder = new StringBuilder();
-		StringBuilder bodyBuilder = new StringBuilder();
+		// Tools are indexed by qualified name, and parsed only when needed.
+		Map<String, Path> toolPaths = new HashMap<>();
+		for (File dir : AggroProperties.getToolDirectories()) {
+			Path root = dir.toPath();
+			for (Path path : javaFiles(root)) {
+				String relative = root.relativize(path).toString().replace(File.separatorChar, '/');
+				toolPaths.putIfAbsent(relative.substring(0, relative.length() - ".java".length()).replace('/', '.'), path);
+			}
+		}
 
 		Set<String> javaImports = new TreeSet<>();
-		Set<String> projectImports = new TreeSet<>();
+		Map<String, Unit> definitions = new HashMap<>(); // simple class name -> unit
+		Set<String> mainNames = new HashSet<>(); // qualified names of main sources
+		Deque<String> todo = new ArrayDeque<>();
 
-		// Body: main class
-		bodyBuilder.append(Unit.main.body);
-		javaImports.addAll(Unit.main.javaImports);
-		projectImports.addAll(Unit.main.projectImports);
-
-		// Body: support classes
+		StringBuilder code = new StringBuilder();
 		for (Unit unit : sources) {
-			if (unit != Unit.main && unit.body != null) { // body is null in skipped classes (_) 
-				bodyBuilder.append("\n" + unit.body);
-				javaImports.addAll(unit.javaImports);
-				projectImports.addAll(unit.projectImports);
-			}
+			register(unit, definitions);
+			for (String name : unit.classNames) mainNames.add(qualified(unit.pack, name));
+			mainNames.add(qualified(unit.pack, unit.fileClassName));
+			if (!code.isEmpty() && !unit.body.isEmpty()) code.append('\n');
+			code.append(unit.body);
+			javaImports.addAll(unit.javaImports);
+			todo.addAll(unit.projectImports);
 		}
 
-		String code = bodyBuilder.toString();
-		bodyBuilder = new StringBuilder();
-
-		// Body: dependencies
-		Set<String> allClassNames = new HashSet<>();
-		List<String> importsToManage = new ArrayList<>(projectImports);
-		while (!importsToManage.isEmpty()) {
-			List<String> importsForLoop = new ArrayList<>(importsToManage);
-			importsToManage.clear();
-			for (String imp : importsForLoop) {
-				Unit unit = longNameToUnit.get(imp);
-				if (unit == null) fail("Class " + imp + " is not in project scope.");
-				if (unit.added) continue;
-				for (String cName : unit.classNames) {
-					if (allClassNames.contains(cName)) fail(cName + " is defined twice in project.");
-					allClassNames.add(cName);
-				}
-				bodyBuilder.append("\n" + unit.body);
-				javaImports.addAll(unit.javaImports);
-				importsToManage.addAll(unit.projectImports);
-				unit.added = true;
+		// Dependencies, recursively: imports, and same-package references (no import needed in Java).
+		StringBuilder dep = new StringBuilder();
+		Set<String> loaded = new HashSet<>();
+		while (!todo.isEmpty()) {
+			String name = todo.poll();
+			if (mainNames.contains(name) || loaded.contains(name)) continue;
+			Path path = toolPaths.get(name);
+			if (path == null) fail("Class " + name + " is not in project scope.");
+			Unit unit = new Unit(path, Unit.Kind.TOOL, context);
+			String expectedPack = name.contains(".") ? name.substring(0, name.lastIndexOf('.')) : "";
+			if (!unit.pack.equals(expectedPack)) fail(path, "Package shall be " + expectedPack + ".");
+			loaded.add(name);
+			register(unit, definitions);
+			dep.append('\n').append(unit.body);
+			javaImports.addAll(unit.javaImports);
+			todo.addAll(unit.projectImports);
+			for (String referenced : unit.referencedNames) {
+				String samePackage = qualified(unit.pack, referenced);
+				if (toolPaths.containsKey(samePackage)) todo.add(samePackage);
 			}
 		}
-		String dep = bodyBuilder.toString();
 
 		// Optional or forced package declaration
-		String pack = Unit.forcedPackageName != null ? Unit.forcedPackageName : platform.getTargetPackageName();
-		if (pack != null) {
-			importBuilder.append("package " + pack + ";\n\n");
+		String pack = sources.get(0).packageDirective != null ? sources.get(0).packageDirective : platform.getTargetPackageName();
+		StringBuilder header = new StringBuilder("// Auto-aggregated code. See https://github.com/june31/fight for details - " + new Date() + "\n\n");
+		if (pack != null) header.append("package " + pack + ";\n\n");
+		for (String imp : javaImports) header.append("import " + imp + ";\n"); // java/javax/gson only
+
+		String contents = header + (COMPRESS ? Compressor.compress(code.toString(), dep.toString()) : code.toString() + dep);
+		return new Result(contents, platform, context.targetClassName, pack);
+	}
+
+	private static void register(Unit unit, Map<String, Unit> definitions) {
+		for (String name : unit.classNames) {
+			Unit previous = definitions.putIfAbsent(name, unit);
+			if (previous != null) fail(name + " is defined twice: in " + previous + " and in " + unit + ".");
+		}
+	}
+
+	private static String qualified(String pack, String name) {
+		return pack.isEmpty() ? name : pack + '.' + name;
+	}
+
+	/**
+	 * Retrieve the main class file from the selected file. When the selected file is not a main
+	 * class (or its input file), the last aggregated main class is used.
+	 */
+	private static Path resolveMainFile(String arg) {
+		Path selected = Path.of(arg.replace('\\', '/')).toAbsolutePath().normalize();
+		String name = selected.getFileName().toString();
+		int dot = name.indexOf('.');
+		String base = dot == -1 ? name : name.substring(0, dot);
+		Path javaFile = selected.resolveSibling(base + ".java");
+		Path lastPath = AggroProperties.getOutputDir().toPath().resolve(LAST_UNIT_FILENAME);
+
+		if (base.contains("_") && Files.isRegularFile(javaFile)) {
+			try {
+				Files.writeString(lastPath, javaFile.toString());
+			} catch (IOException ex) {
+				System.err.println("Warning: Could not save class name in " + lastPath + " for future use: " + ex.getMessage());
+			}
+			return javaFile;
 		}
 
-		// Imports (java/javax/gson only)
-		for (String imp : javaImports) {
-			importBuilder.append("import " + imp + ";\n");
-		}
-
-		String contents;
-
-		if (COMPRESS) {
-			contents = HEADER + importBuilder + Compressor.compress(code, dep);
-			System.out.println("Target source successfully generated and compressed (" + (int) Math.ceil(contents.length() / 1024d) + " KB)");
-		} else {
-			contents = HEADER + importBuilder + code + dep;
-			System.out.println("Target source successfully generated (" + (int) Math.ceil(contents.length() / 1024d) + " KB)");
-		}
-
-		if (platform.clipboardMode()) {
-			Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
-			clipboard.setContents(new StringSelection(contents), null);
-			System.out.println("Target source copied to clipboard.");
-		}
-
-		Path output = Path.of(AggroProperties.getOutputDir().getPath(), platform.getTargetClassName() + ".java");
 		try {
-			Files.writeString(output, contents);
-			System.out.println("Target source saved to " + output + ".");
+			Path last = Path.of(Files.readString(lastPath).strip());
+			if (!Files.isRegularFile(last)) fail("Last main class " + last + " does not exist anymore. Please select a main class and run Aggro again.");
+			return last;
 		} catch (IOException ex) {
-			fail("Target source could not be saved to " + output + ".", ex);
+			fail(selected + " is not a main class, and the last main class cannot be read from " + lastPath + ". Please select a main class and run Aggro again.");
+			return null;
 		}
 	}
 
-	private static void checkArgs(String[] args) {
-		if (args.length != 1) fail("""
-				Usage:
-				1) Create an External Tool configuration
-				Location: <javaw.exe path>
-				Working directory: ${workspace_loc:/Aggro}
-				Arguments: -classpath ${workspace_loc:/Aggro/bin} pro.juin.aggro.Aggro ${selected_resource_loc}
-				2) Assign Preferences > General > Keys > "Run Last Launched External Tool" to any shortcut, such as F12.
-				3) Edit "aggro.properties"
-				""");
-	}
-
-	private static void manageArgs(String[] args) {
-		String path = args[0].replace('\\', '/');
-		File file = new File(path);
-		String name = file.getName();
-		mainSourceDir = file.getParentFile();
-		int firstPos = name.indexOf('.');
-		String javaPath = null;
-		mainClassInitialName = name.substring(0, firstPos);
-		if (firstPos > 0) {
-			javaPath = mainSourceDir.getPath() + '/' + mainClassInitialName + ".java";
-			if (!new File(javaPath).isFile()) javaPath = null;
-		}
-		if (!mainClassInitialName.contains("_")) javaPath = null;
-		String lastPath = AggroProperties.getOutputDir() + "/" + LAST_UNIT_FILENAME;
-		boolean hasRead = false;
-		if (javaPath == null) {
-			try {
-				javaPath = Files.readString(Path.of(lastPath)).strip();
-				hasRead = true;
-				if (!new File(javaPath).isFile()) {
-					fail("Main class cannot be retrieved. Please select main class and run Aggro again.");
-				}
-				int p1 = javaPath.lastIndexOf('/');
-				int p2 = javaPath.lastIndexOf('.');
-				mainClassInitialName = javaPath.substring(p1 + 1, p2);
-				mainSourceDir = new File(javaPath).getParentFile();
-			} catch (IOException ex) {
-				fail("Main class cannot be retrieved, and also \"" + lastPath + "\" cannot be read. Please select main class and run Aggro again.");
-			}
-		}
-		if (!hasRead) {
-			try {
-				Files.write(Path.of(lastPath), javaPath.getBytes());
-			} catch (IOException ex) {
-				System.err.println("Warning: Could not save Class name in " + lastPath + " for future use: " + ex.getMessage());
-			}
-		}
-	}
-
-	private static List<Unit> scan(File dir) {
-		List<Unit> units = new ArrayList<>();
-		Path path = dir.toPath();
-		try {
-			Files.walk(path)
-			.filter(p -> p.toString().toLowerCase().endsWith(".java"))
-			.map(p -> new Unit(p))
-			.forEach(u -> units.add(u));
+	private static List<Path> javaFiles(Path dir) {
+		try (Stream<Path> stream = Files.walk(dir)) {
+			return stream.filter(p -> p.toString().endsWith(".java") && Files.isRegularFile(p))
+					.sorted()
+					.collect(Collectors.toList());
 		} catch (IOException | RuntimeException ex) {
-			fail("Could not read " + path + "." , ex);
+			fail("Could not read " + dir + ".", ex);
+			return null;
 		}
-		return units;
 	}
 }

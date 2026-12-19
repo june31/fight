@@ -6,9 +6,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import com.github.javaparser.JavaParser;
-import com.github.javaparser.ParseResult;
 import com.github.javaparser.ast.CompilationUnit;
+
+import pro.juin.aggro.AggroCommon;
 
 public class Compressor {
 
@@ -17,9 +17,12 @@ public class Compressor {
 	private static List<Entity> allEntities = new ArrayList<>();
 
 	public static String compress(String code, String tools) {
-		
-		ParseResult<CompilationUnit> pr = new JavaParser().parse(tools);
-		CompilationUnit cu = pr.getResult().get();
+		// Reset state: several aggregations may run in the same JVM (see AggroCheck).
+		nameToClassMap = new LinkedHashMap<>();
+		staticMethods = new ArrayList<>();
+		allEntities = new ArrayList<>();
+
+		CompilationUnit cu = AggroCommon.parse(tools, "tool sources");
 
 		String mainName = "-main-";
 		Clazz main = new Clazz(mainName);

@@ -1,8 +1,21 @@
-Location: (to be adapted)
-C:\Program Files\Eclipse Foundation\jdk-17.0.0.35-hotspot\bin\javaw.exe
+Eclipse External Tool configuration for Aggro (see README.md for details)
+
+== Linux / macOS ==
+Location:
+${workspace_loc:/Aggro}/aggro.sh
 
 Working Directory:
 ${workspace_loc:/Aggro}
 
 Arguments:
--classpath ${workspace_loc:/Aggro/bin} pro.juin.aggro.Aggro ${selected_resource_loc}
+${selected_resource_loc}
+
+== Windows (run "mvn package" once in the Aggro project first) ==
+Location: (to be adapted)
+C:\Program Files\Eclipse Adoptium\jdk-21.0.1.12-hotspot\bin\javaw.exe
+
+Working Directory:
+${workspace_loc:/Aggro}
+
+Arguments:
+-classpath ${workspace_loc:/Aggro/target/classes};${workspace_loc:/Aggro/target/dependency}\* pro.juin.aggro.Aggro ${selected_resource_loc}

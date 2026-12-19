@@ -9,7 +9,7 @@ import tools.scanner.list.ScanLn;
 import tools.strings.S;
 import tools.structures.graph.node.Node;
 
-// PAS TESTÉ : site web en panne (BattleDev 2019/5)
+// PAS TESTÃ‰ : site web en panne (BattleDev 2019/5)
 // https://www.isograd-testingservices.com/FR/solutions-challenges-de-code?cts_id=60
 public class Iso_VieilleCarte {
 	public static void main(String[] args) {

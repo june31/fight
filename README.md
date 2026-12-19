@@ -54,6 +54,7 @@ The project includes two main Eclipse sub-projects:
 
 - **Aggro**: The "magic" aggregation tool
 - **Tools**: The competitive API
+- **Tools_Test**: Examples using Tools, also used as Aggro and Tools non-regression tests
 
 The rest is personal code that may not be widely useful.
 
@@ -63,10 +64,21 @@ The rest is personal code that may not be widely useful.
 **A:** Apache 2.0.
 
 **Q: How do I configure F12 in Eclipse?**  
-**A:** In `Preferences/Keys`, assign F12 to "Run Last Launched External Tool" and create an external tool configuration, for example:
-- **Location**: `C:\Program Files\Eclipse Adoptium\jdk-21.0.1.12-hotspot\bin\javaw.exe`
+**A:** In `Preferences/Keys`, assign F12 to "Run Last Launched External Tool" and create an external tool configuration (`Run/External Tools/External Tools Configurations...`, "Program"):
+
+On Linux or macOS, use the `aggro.sh` launcher, which compiles Aggro when needed (a JDK is required):
+- **Location**: `${workspace_loc:/Aggro}/aggro.sh`
+- **Working Directory**: `${workspace_loc:/Aggro}`
+- **Arguments**: `${selected_resource_loc}`
+
+On Windows, run `mvn package` once in the Aggro project (it copies JavaParser to `target/dependency`), then:
+- **Location**: `C:\Program Files\Eclipse Adoptium\jdk-21.0.1.12-hotspot\bin\javaw.exe` (adapt to your JDK)
 - **Working Directory**: `${workspace_loc:/Aggro}`
 - **Arguments**: `-classpath ${workspace_loc:/Aggro/target/classes};${workspace_loc:/Aggro/target/dependency}\* pro.juin.aggro.Aggro ${selected_resource_loc}`
+
+You can select the main class, its input file (`CGS_Foo.txt`), or any other file: in the latter case, the last aggregated main class is used again.
+
+On Linux, the clipboard is filled with `wl-copy` (Wayland), `xclip` or `xsel` (X11) when available: the Java clipboard may lose its content when Aggro exits.
 
 **Q: Should I use the whole "Fight" repository?**  
 **A:** Depends on the sub-project:
@@ -76,8 +88,10 @@ The rest is personal code that may not be widely useful.
 
 **Q: What are the limitations of "Aggro" and "Tools"?**  
 **A:** Known limitations include:
-   - Avoid referencing the main class name. Use lambdas (e.g., `x -> foo(x)`) instead of `CGS_GitHubExample::foo`.
-   - Tools cannot reference classes in the same package because Aggro uses "import" statements to find dependencies.
+   - Static imports (`import static ...`) and project "star imports" (`import tools.collections.*`) are not supported.
+   - All classes end up in a single file: two tool classes cannot have the same simple name, even in different packages.
+   - A class with an underscore in its name is a main class: it cannot be imported.
+   - JavaParser 3.25 is used to analyze the sources: syntax newer than Java 18 may be rejected (except `_` as an unnamed variable, which is accepted).
    - Avoid dependency clutter in your API as Aggro imports recursively. This is why:
      - `Scan` retrieves only Java types; `ScanL` retrieves `L`, `ScanLs` retrieves `Ls`, and so on. If `Scan` could retrieve everything, it would need to import everything.
      - `MapLs` maps `Ls` from/to `L`. If `Ls` had a `mappedToL()` method, it would also have `mappedToLl()`, `mappedToLd()`, etc. It would need to import everything for the same reason.
@@ -89,4 +103,12 @@ The rest is personal code that may not be widely useful.
 **A:** `Aggro` is production-ready. `Tools` is evolving; it may have bugs, missing features, and recent ideas that could change. Treat it as a reference to create your own toolset.
 
 **Q: How can I configure Aggro?**  
-**A:** Use the `aggro.properties` file, and add plugins in the "plugins" directory to support additional competition sites.
+**A:** Use the `aggro.properties` file (every key is optional). To support an additional competition site, create a `Platform` subclass in the `plugins` package and add it to the `PLUGINS` list of `Platform`.
+
+**Q: How do I check that a change in Aggro or Tools breaks nothing?**  
+**A:** Run `./aggro.sh --check` in the Aggro directory (or run `AggroCheck` from Eclipse, in `Aggro/src/test/java`). For each example of Tools_Test whose name matches a plugin (`CGS_Foo`, `ISO_Bar`...), it checks that:
+   - the aggregated source compiles;
+   - if an input file `Foo.txt` exists, the aggregated program prints exactly what the original program prints;
+   - this output matches the expected output file `Foo.out`. When this file is missing, it is created from the original program output: check it, then commit it.
+
+An optional argument filters the examples by path, e.g. `./aggro.sh --check tooltests/bfs/`.
