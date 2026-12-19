@@ -1,7 +1,6 @@
 package tools.bfs;
 
 import java.util.Comparator;
-import java.util.List;
 import java.util.PriorityQueue;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;

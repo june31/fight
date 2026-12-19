@@ -1,13 +1,12 @@
 package tools.collections.multi;
 
-import java.util.Comparator;
-import java.util.function.Predicate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
+import java.util.function.Predicate;
 
 import tools.function.IntObjConsumer;
 import tools.function.IntObjPredicate;
