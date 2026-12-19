@@ -47,9 +47,9 @@ public class Lc extends ArrayList<Character> {
 	public String join(String s) {
 		StringBuilder sb = new StringBuilder();
 		boolean w = false;
-		for (int i: this) {
+		for (char c: this) {
 			if (w) sb.append(s);
-			sb.append(i);
+			sb.append(c);
 			w = true;
 		}
 		return sb.toString();
@@ -91,11 +91,11 @@ public class Lc extends ArrayList<Character> {
 	}
 	
 
-	public int first() {
+	public char first() {
 		return get(0);
 	}
 
-	public int last() {
+	public char last() {
 		return get(size() - 1);
 	}
 	
@@ -186,4 +186,8 @@ public class Lc extends ArrayList<Character> {
 		for (int i = 0; i < n; i++) l.add(v);
 		return l;
 	}
+
+	public Lc subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Lc subbedTo(int e) { return subbed(0, e, 1); }
 }

@@ -289,4 +289,37 @@ public class Ll extends ArrayList<Long> {
 		l.add(i);
 		return l;
 	}
+
+	// Named addAll: with exactly 2 values, add(a, b) would call ArrayList.add(index, element).
+	public void addAll(long... ls) {
+		for (long l: ls) add(l);
+	}
+
+	public Ll addedAll(Iterable<Long> ls) {
+		Ll l = copy();
+		for (long x: ls) l.add(x);
+		return l;
+	}
+
+	public static Ll filled(int n, long v) {
+		Ll l = new Ll();
+		for (int i = 0; i < n; i++) l.add(v);
+		return l;
+	}
+
+	public int indexOfOrCreate(long x) {
+		for (int i = 0; i < size(); i++) if (get(i) == x) return i;
+		add(x);
+		return size() - 1;
+	}
+
+	public Ll inc() { return mapped(x -> x + 1); }
+
+	public Ll dec() { return mapped(x -> x - 1); }
+
+	public static Ll fromDigits(String s) {
+		Ll l = new Ll();
+		for (char c: s.toCharArray()) l.add(c - '0');
+		return l;
+	}
 }

@@ -20,4 +20,20 @@ public class Misd extends TreeMap<Integer, TreeSet<Double>> {
 		if (s != null) return s.remove((Double) v);
 		return false;
 	}
+
+	// Value of k, or a new empty collection (not stored).
+	public TreeSet<Double> getOrEmpty(int k) {
+		TreeSet<Double> v = get(k);
+		return v == null ? new TreeSet<>() : v;
+	}
+
+	// Value of k; a new empty collection is stored if absent.
+	public TreeSet<Double> getOrSetEmpty(int k) {
+		TreeSet<Double> v = get(k);
+		if (v == null) {
+			v = new TreeSet<>();
+			put(k, v);
+		}
+		return v;
+	}
 }

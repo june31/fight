@@ -26,4 +26,14 @@ public class Mssi extends TreeMap<String, Si> {
 		if (s == null) s = new Si();
 		return s;
 	}
+
+	// Value of k; a new empty collection is stored if absent.
+	public Si getOrSetEmpty(String k) {
+		Si v = get(k);
+		if (v == null) {
+			v = new Si();
+			put(k, v);
+		}
+		return v;
+	}
 }

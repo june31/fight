@@ -250,4 +250,22 @@ public class Ls extends ArrayList<String> {
 		for (int i = 0; i < n; i++) l.add(f.apply(i));
 		return l;
 	}
+
+	public String first() { return get(0); }
+
+	public String last() { return get(size() - 1); }
+
+	public Ls copy() {
+		Ls l = new Ls();
+		l.addAll(this);
+		return l;
+	}
+
+	public String min() { return Collections.min(this); }
+
+	public String max() { return Collections.max(this); }
+
+	public void addAll(String... ss) {
+		for (String s: ss) add(s);
+	}
 }

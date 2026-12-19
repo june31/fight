@@ -360,4 +360,8 @@ public class L extends ArrayList<Integer> {
 		for (int i = 0; i < n; i++) l.add(f.applyAsInt(i));
 		return l;
 	}
+
+	public L subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public L subbedTo(int e) { return subbed(0, e, 1); }
 }

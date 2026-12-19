@@ -218,5 +218,41 @@ public class Ld extends ArrayList<Double> {
 		l.add(i);
 		return l;
 	}
-}
 
+	// Same as L.addAll(int...).
+	public void addAll(double... ds) {
+		for (double d: ds) add(d);
+	}
+
+	public Ld addedAll(Iterable<Double> ds) {
+		Ld l = copy();
+		for (double x: ds) l.add(x);
+		return l;
+	}
+
+	public static Ld filled(int n, double v) {
+		Ld l = new Ld();
+		for (int i = 0; i < n; i++) l.add(v);
+		return l;
+	}
+
+	public static Ld zeros(int n) { return filled(n, 0); }
+
+	public Ld replace(double a, double b) {
+		for (int i = 0; i < size(); i++) if (get(i) == a) set(i, b);
+		return this;
+	}
+
+	public Ld subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Ld subbedTo(int e) { return subbed(0, e, 1); }
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
+
+	public java.util.TreeMap<Double, Integer> counts() {
+		java.util.TreeMap<Double, Integer> m = new java.util.TreeMap<>();
+		for (double d: this) m.merge(d, 1, Integer::sum);
+		return m;
+	}
+}

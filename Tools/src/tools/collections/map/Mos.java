@@ -17,4 +17,9 @@ public class Mos<T> extends TreeMap<T, String> {
 		}
 		return m;
 	}
+
+	public String getOrEmpty(T k) {
+		String s = get(k);
+		return s == null ? "" : s;
+	}
 }

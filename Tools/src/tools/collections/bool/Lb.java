@@ -1,5 +1,8 @@
 package tools.collections.bool;
 
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Consumer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -171,12 +174,83 @@ public class Lb extends ArrayList<Boolean> {
 		return new Lb(new LinkedHashSet<>(this)); 
 	}
 	
-	public Object first() {
+	public boolean first() {
 		return get(0);
 	}
 	
-	public Object last() {
+	public boolean last() {
 		return get(size() - 1);
 	}
 
+	public Boolean g(int i) { return get(Math.floorMod(i, size())); }
+
+	public void foreach(Consumer<Boolean> c) {
+		for (Boolean e: this) c.accept(e);
+	}
+
+	public Lb filtered(Predicate<Boolean> f) {
+		Lb l = new Lb();
+		for (Boolean e: this) if (f.test(e)) l.add(e);
+		return l;
+	}
+
+	public Lb mapped(Function<Boolean, Boolean> f) {
+		Lb l = new Lb();
+		for (Boolean e: this) l.add(f.apply(e));
+		return l;
+	}
+
+	public String join() { return join(", "); }
+	public String join(String sep) {
+		StringBuilder sb = new StringBuilder();
+		for (Boolean e: this) {
+			if (sb.length() > 0) sb.append(sep);
+			sb.append(e);
+		}
+		return sb.toString();
+	}
+
+	public Lb copy() {
+		Lb l = new Lb();
+		l.addAll(this);
+		return l;
+	}
+
+	public Lb shuffled() {
+		Lb l = copy();
+		Collections.shuffle(l);
+		return l;
+	}
+
+	public int count(Predicate<Boolean> p) {
+		int n = 0;
+		for (Boolean e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
+
+	public Lb added(boolean x) {
+		Lb l = copy();
+		l.add(x);
+		return l;
+	}
+
+	public Lb addedAll(Iterable<Boolean> xs) {
+		Lb l = copy();
+		for (Boolean x: xs) l.add(x);
+		return l;
+	}
+
+	// Same as L.addAll(int...).
+	public void addAll(boolean... bs) {
+		for (boolean b: bs) add(b);
+	}
+
+	public static Lb filled(int n, boolean v) {
+		Lb l = new Lb();
+		for (int i = 0; i < n; i++) l.add(v);
+		return l;
+	}
 }

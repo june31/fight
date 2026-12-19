@@ -29,4 +29,10 @@ public class Milo<A> extends TreeMap<Integer, Lo<A>> {
 		}
 		return l;
 	}
+
+	// Value of k, or a new empty collection (not stored).
+	public Lo<A> getOrEmpty(int k) {
+		Lo<A> v = get(k);
+		return v == null ? new Lo<>() : v;
+	}
 }

@@ -46,4 +46,13 @@ public class Mii extends TreeMap<Integer, Integer> {
 		Integer n = get(i);
 		return n == null ? 0 : n;
 	}
+
+	// Adds v to the value of k (0 if absent).
+	public void add(int k, int v) { put(k, getOrZero(k) + v); }
+
+
+
+	public void inc(int k) { add(k, 1); }
+
+	public void dec(int k) { add(k, -1); }
 }

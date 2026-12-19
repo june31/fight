@@ -29,4 +29,10 @@ public class Mill extends TreeMap<Integer, Ll> {
 		}
 		return l;
 	}
+
+	// Value of k, or a new empty collection (not stored).
+	public Ll getOrEmpty(int k) {
+		Ll v = get(k);
+		return v == null ? new Ll() : v;
+	}
 }

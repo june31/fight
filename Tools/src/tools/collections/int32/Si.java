@@ -23,4 +23,11 @@ public class Si extends TreeSet<Integer> {
 		for (int i: this) s += i;
 		return s; 
 	}
+
+
+	public L toList() {
+		L l = new L();
+		for (int e : this) l.add(e);
+		return l;
+	}
 }

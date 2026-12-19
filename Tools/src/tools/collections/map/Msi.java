@@ -103,4 +103,7 @@ public class Msi extends TreeMap<String, Integer> {
 		for (Map.Entry<String, Integer> e: entrySet()) l.addSI(e.getKey(), e.getValue());
 		return l;
 	}
+
+	// Adds v to the value of k (0 if absent).
+	public void add(String k, int v) { put(k, getOrZero(k) + v); }
 }

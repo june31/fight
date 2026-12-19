@@ -20,4 +20,20 @@ public class Miss extends TreeMap<Integer, TreeSet<String>> {
 		if (s != null) return s.remove(v);
 		return false;
 	}
+
+	// Value of k, or a new empty collection (not stored).
+	public TreeSet<String> getOrEmpty(int k) {
+		TreeSet<String> v = get(k);
+		return v == null ? new TreeSet<>() : v;
+	}
+
+	// Value of k; a new empty collection is stored if absent.
+	public TreeSet<String> getOrSetEmpty(int k) {
+		TreeSet<String> v = get(k);
+		if (v == null) {
+			v = new TreeSet<>();
+			put(k, v);
+		}
+		return v;
+	}
 }

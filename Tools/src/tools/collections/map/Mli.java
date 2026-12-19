@@ -41,4 +41,18 @@ public class Mli extends TreeMap<Long, Integer> {
 		for (Map.Entry<Long, Integer> e: entrySet()) if (e.getValue() == min) l.add(e);
 		return l;
 	}
+
+	public int getOrZero(long k) {
+		Integer v = get(k);
+		return v == null ? 0 : v;
+	}
+
+	// Adds v to the value of k (0 if absent).
+	public void add(long k, int v) { put(k, getOrZero(k) + v); }
+
+
+
+	public void inc(long k) { add(k, 1); }
+
+	public void dec(long k) { add(k, -1); }
 }

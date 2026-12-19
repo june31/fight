@@ -1,5 +1,7 @@
 package tools.collections.multi;
 
+import java.util.LinkedHashSet;
+import java.util.function.Consumer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -181,4 +183,50 @@ public class Lsi extends ArrayList<SI> {
 		add(new SI(s, i));
 		return this;
 	}
+
+	public SI g(int i) { return get(Math.floorMod(i, size())); }
+
+	public void foreach(Consumer<SI> c) {
+		for (SI e: this) c.accept(e);
+	}
+
+	public Lsi subbed(int s, int e) { return subbed(s, e, 1); }
+	// Negative indexes count from the end. A negative step goes from e - 1 down to s.
+	public Lsi subbed(int s, int e, int k) {
+		Lsi l = new Lsi();
+		while (s < 0) s += size();
+		while (e < 0) e += size();
+		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
+		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
+		return l;
+	}
+
+	public Lsi subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Lsi subbedTo(int e) { return subbed(0, e, 1); }
+
+	public String join() { return join(", "); }
+	public String join(String sep) {
+		StringBuilder sb = new StringBuilder();
+		for (SI e: this) {
+			if (sb.length() > 0) sb.append(sep);
+			sb.append(e);
+		}
+		return sb.toString();
+	}
+
+	public Lsi distinct() {
+		Lsi l = new Lsi();
+		l.addAll(new LinkedHashSet<>(this));
+		return l;
+	}
+
+	public int count(Predicate<SI> p) {
+		int n = 0;
+		for (SI e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
 }

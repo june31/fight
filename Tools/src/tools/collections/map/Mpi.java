@@ -60,5 +60,13 @@ public class Mpi extends TreeMap<Pos, Integer> {
 	public Integer put(int l, int c, int m) {
 		return put(new Pos(l, c), m);
 	}
-}
 
+	// Adds v to the value of k (0 if absent).
+	public void add(Pos k, int v) { put(k, getOrZero(k) + v); }
+
+
+
+	public void inc(Pos k) { add(k, 1); }
+
+	public void dec(Pos k) { add(k, -1); }
+}

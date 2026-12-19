@@ -205,4 +205,29 @@ public class Ln extends ArrayList<Node> {
 	
 	public Node first() { return get(0); }
 	public Node last() { return get(size() - 1); }
+
+	public Ln subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Ln subbedTo(int e) { return subbed(0, e, 1); }
+
+	public Ln copy() {
+		Ln l = new Ln();
+		l.addAll(this);
+		return l;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
+
+	public Ln added(Node x) {
+		Ln l = copy();
+		l.add(x);
+		return l;
+	}
+
+	public Ln addedAll(Iterable<Node> xs) {
+		Ln l = copy();
+		for (Node x: xs) l.add(x);
+		return l;
+	}
 }

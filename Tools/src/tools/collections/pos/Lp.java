@@ -1,5 +1,6 @@
 package tools.collections.pos;
 
+import java.util.function.Predicate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -123,5 +124,46 @@ public class Lp extends ArrayList<Pos> {
 	
 	public boolean add(int l, int c) {
 		return add(new Pos(l, c));
+	}
+
+	public Pos first() { return get(0); }
+
+	public Pos last() { return get(size() - 1); }
+
+	public Lp subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Lp subbedTo(int e) { return subbed(0, e, 1); }
+
+	public int count(Predicate<Pos> p) {
+		int n = 0;
+		for (Pos e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
+
+	public Lp added(Pos x) {
+		Lp l = copy();
+		l.add(x);
+		return l;
+	}
+
+	public Lp addedAll(Iterable<Pos> xs) {
+		Lp l = copy();
+		for (Pos x: xs) l.add(x);
+		return l;
+	}
+
+	public Lp sortedUp() {
+		Lp l = copy();
+		Collections.sort(l);
+		return l;
+	}
+
+	public Lp sortedDown() {
+		Lp l = sortedUp();
+		Collections.reverse(l);
+		return l;
 	}
 }

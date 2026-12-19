@@ -46,4 +46,9 @@ public class Mis extends TreeMap<Integer, String> {
 		for (Map.Entry<Integer, String> e: entrySet()) if (e.getKey() < min.i) min = new IS(e.getKey(), e.getValue());
 		return min;
 	}
+
+	public String getOrEmpty(int k) {
+		String s = get(k);
+		return s == null ? "" : s;
+	}
 }

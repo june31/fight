@@ -71,4 +71,7 @@ public class Moi<T> extends TreeMap<T, Integer> {
 		Integer n = get(s);
 		return n == null ? 0 : n;
 	}
+
+	// Adds v to the value of k (0 if absent).
+	public void add(T k, int v) { put(k, getOrZero(k) + v); }
 }

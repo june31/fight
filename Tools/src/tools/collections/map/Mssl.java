@@ -26,4 +26,14 @@ public class Mssl extends TreeMap<String, Sl> {
 		if (s == null) s = new Sl();
 		return s;
 	}
+
+	// Value of k; a new empty collection is stored if absent.
+	public Sl getOrSetEmpty(String k) {
+		Sl v = get(k);
+		if (v == null) {
+			v = new Sl();
+			put(k, v);
+		}
+		return v;
+	}
 }

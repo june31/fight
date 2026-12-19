@@ -1,5 +1,6 @@
 package tools.collections.multi;
 
+import java.util.function.Predicate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -152,4 +153,21 @@ public class Lll extends ArrayList<LL> {
 		}
 		return lr;
 	}
+
+	public LL first() { return get(0); }
+
+	public LL last() { return get(size() - 1); }
+
+	public Lll subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Lll subbedTo(int e) { return subbed(0, e, 1); }
+
+	public int count(Predicate<LL> p) {
+		int n = 0;
+		for (LL e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
 }

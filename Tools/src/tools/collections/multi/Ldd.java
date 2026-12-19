@@ -1,5 +1,6 @@
 package tools.collections.multi;
 
+import java.util.function.Predicate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -172,4 +173,21 @@ public class Ldd extends ArrayList<DD> {
         Collections.sort(sortedList, Comparator.comparingDouble((DD dd) -> dd.a).thenComparingDouble(dd -> dd.b).reversed());
         return sortedList;
     }
+
+	public DD first() { return get(0); }
+
+	public DD last() { return get(size() - 1); }
+
+	public Ldd subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Ldd subbedTo(int e) { return subbed(0, e, 1); }
+
+	public int count(Predicate<DD> p) {
+		int n = 0;
+		for (DD e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
 }

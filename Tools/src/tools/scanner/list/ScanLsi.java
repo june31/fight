@@ -18,7 +18,7 @@ public class ScanLsi {
 		try {
 			String[] vals;
 			while ((vals = Scan.readLine().strip().split("\\s+")).length != 0) {
-				for (int i = 0; i < vals.length; i += 2) l.add(new SI(vals[i + 1], Integer.parseInt(vals[i + 1])));
+				for (int i = 0; i < vals.length; i += 2) l.add(new SI(vals[i], Integer.parseInt(vals[i + 1])));
 			}
 		} catch (Throwable t) {}
 		return l;

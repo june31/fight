@@ -150,4 +150,28 @@ public class Lss extends ArrayList<SS> {
 		for (SS s : this) l.add(s.b);
 		return l;
 	}
+
+	public Lss subbed(int s, int e) { return subbed(s, e, 1); }
+	// Negative indexes count from the end. A negative step goes from e - 1 down to s.
+	public Lss subbed(int s, int e, int k) {
+		Lss l = new Lss();
+		while (s < 0) s += size();
+		while (e < 0) e += size();
+		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
+		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
+		return l;
+	}
+
+	public Lss subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Lss subbedTo(int e) { return subbed(0, e, 1); }
+
+	public int count(Predicate<SS> p) {
+		int n = 0;
+		for (SS e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
 }

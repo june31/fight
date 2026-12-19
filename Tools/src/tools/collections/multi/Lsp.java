@@ -1,5 +1,7 @@
 package tools.collections.multi;
 
+import java.util.LinkedHashSet;
+import java.util.function.Consumer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -128,4 +130,50 @@ public class Lsp extends ArrayList<SP> {
 		add(new SP(s, p));
 		return this;
 	}
+
+	public SP g(int i) { return get(Math.floorMod(i, size())); }
+
+	public void foreach(Consumer<SP> c) {
+		for (SP e: this) c.accept(e);
+	}
+
+	public Lsp subbed(int s, int e) { return subbed(s, e, 1); }
+	// Negative indexes count from the end. A negative step goes from e - 1 down to s.
+	public Lsp subbed(int s, int e, int k) {
+		Lsp l = new Lsp();
+		while (s < 0) s += size();
+		while (e < 0) e += size();
+		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
+		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
+		return l;
+	}
+
+	public Lsp subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Lsp subbedTo(int e) { return subbed(0, e, 1); }
+
+	public String join() { return join(", "); }
+	public String join(String sep) {
+		StringBuilder sb = new StringBuilder();
+		for (SP e: this) {
+			if (sb.length() > 0) sb.append(sep);
+			sb.append(e);
+		}
+		return sb.toString();
+	}
+
+	public Lsp distinct() {
+		Lsp l = new Lsp();
+		l.addAll(new LinkedHashSet<>(this));
+		return l;
+	}
+
+	public int count(Predicate<SP> p) {
+		int n = 0;
+		for (SP e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
 }

@@ -26,4 +26,14 @@ public class Msli extends TreeMap<String, L> {
 		if (l == null) l = new L();
 		return l;
 	}
+
+	// Value of k; a new empty collection is stored if absent.
+	public L getOrSetEmpty(String k) {
+		L v = get(k);
+		if (v == null) {
+			v = new L();
+			put(k, v);
+		}
+		return v;
+	}
 }

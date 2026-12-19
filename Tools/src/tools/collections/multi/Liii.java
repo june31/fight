@@ -1,5 +1,7 @@
 package tools.collections.multi;
 
+import java.util.Comparator;
+import java.util.function.Predicate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -147,4 +149,21 @@ public class Liii extends ArrayList<III> {
             .thenComparingInt(iii -> iii.col).reversed());
         return sortedList;
     }
+
+	public III first() { return get(0); }
+
+	public III last() { return get(size() - 1); }
+
+	public Liii subbedFrom(int s) { return subbed(s, size(), 1); }
+
+	public Liii subbedTo(int e) { return subbed(0, e, 1); }
+
+	public int count(Predicate<III> p) {
+		int n = 0;
+		for (III e: this) if (p.test(e)) n++;
+		return n;
+	}
+
+	public void printLn() { System.out.println(join()); }
+	public void printLn(String sep) { System.out.println(join(sep)); }
 }

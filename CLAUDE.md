@@ -29,6 +29,15 @@ The owner writes in French: answer in French.
   E.g. `Scan` knows only Java types; `ScanL` adds `L`; conversions live in separate classes (`MapLs`).
 - Only `java.*`, `javax.*` and `com.google.gson` imports are kept as imports in the target file.
 
+## Collection naming (Tools)
+- Letters: `i` Integer, `l` Long, `d` Double, `s` String, `c` char, `b` boolean, `p` Pos, `n` Node, `o` generic.
+- Lists: `L` (int), `Ll`, `Ld`, `Ls`, `Lc`, `Lb`, `Lp`, `Ln`, `Lo<T>`; pair lists `L` + 2 letters (`Lis` = list of `IS`).
+- Sets: `Si`, `Sl`, `Sd`, `Ss`, `Sp`, `Sn`, `Sii`... Maps: `M` + key + value (`Msi` = String -> Integer);
+  a value `l?` is a list (`Mili` = Integer -> L), `s?` a set (`Mssi` = String -> Si).
+- Sibling classes share the same methods (g, first, last, mapped, filtered, foreach, subbed, join, copy, distinct,
+  sortedUp/Down...; getOrZero/add/inc/max/min for numeric maps; getOrEmpty/getOrSetEmpty for multimaps).
+  When adding a method to one class, add it to its siblings. Varargs adders are named `addAll`, never `add`.
+
 ## Conventions
 - All files are UTF-8 (sources and resources).
 - Aggro code and messages are in English; some Tools comments are in French.

@@ -29,4 +29,10 @@ public class Mslo<A> extends TreeMap<String, Lo<A>> {
 		}
 		return l;
 	}
+
+	// Value of k, or a new empty collection (not stored).
+	public Lo<A> getOrEmpty(String k) {
+		Lo<A> v = get(k);
+		return v == null ? new Lo<>() : v;
+	}
 }

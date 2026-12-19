@@ -45,4 +45,9 @@ public class Msl extends TreeMap<String, Long> {
 		for (Map.Entry<String, Long> e: entrySet()) if (e.getValue() == min) l.add(e);
 		return l;
 	}
+
+	// Adds v to the value of k (0 if absent).
+	public void add(String k, long v) { put(k, getOrZero(k) + v); }
+
+
 }

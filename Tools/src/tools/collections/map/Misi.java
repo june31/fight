@@ -29,4 +29,10 @@ public class Misi extends TreeMap<Integer, TreeSet<Integer>> {
 		}
 		return l;
 	}
+
+	// Value of k, or a new empty collection (not stored).
+	public TreeSet<Integer> getOrEmpty(int k) {
+		TreeSet<Integer> v = get(k);
+		return v == null ? new TreeSet<>() : v;
+	}
 }

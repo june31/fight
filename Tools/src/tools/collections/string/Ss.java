@@ -22,4 +22,11 @@ public class Ss extends TreeSet<String> {
 	public static Ss of(String... t) {
 		return new Ss(t);
 	}
+
+
+	public Ls toList() {
+		Ls l = new Ls();
+		for (String e : this) l.add(e);
+		return l;
+	}
 }

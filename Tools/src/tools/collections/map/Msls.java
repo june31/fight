@@ -26,4 +26,14 @@ public class Msls extends TreeMap<String, Ls> {
 		if (l == null) l = new Ls();
 		return l;
 	}
+
+	// Value of k; a new empty collection is stored if absent.
+	public Ls getOrSetEmpty(String k) {
+		Ls v = get(k);
+		if (v == null) {
+			v = new Ls();
+			put(k, v);
+		}
+		return v;
+	}
 }

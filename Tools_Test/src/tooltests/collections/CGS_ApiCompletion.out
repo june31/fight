@@ -1,0 +1,20 @@
+Lil: [(1:10), (2:20), (3:30)] values=[30, 10, 20] byValue=(3:30)
+Lli: [(10:1), (20:2), (30:3)] g(-1)=(20:2) ints=[3, 1, 2]
+Lid: [(0:0.5), (1:2.5)] subbed(1)=[(0:0.5)]
+Lls: [(9:y), (7:x)] join=(7:x);(9:y)
+ScanLsd: [(k:1.5), (m:2.5)] ScanLds: [(0.5:r)]
+ScanLsi.readRaw: [(b:2), (a:1), (c:3)]
+ScanLc: h-e-l-l-o
+Lis: distinct=2 count(i==2)=2 last=(2:b)
+Lsd.of(): 0
+Lb: first=true added=1010 filtered=2
+Lp sorted: [(0:5), (1:1), (2:1)] reversed: [(1:1), (0:5), (2:1)]
+Lo: [x, y] X Y X
+Ll: [7, 7, 7, 1, 2] index of 9=5 -> [7, 7, 7, 1, 2, 9]
+Ld: {0.0=2, 1.5=2} replaced=[-1.0, -1.0, 1.5, 1.5]
+Lc: yz
+Mii: {3=2, 4=1} max=[3=2] min=[4=1] getOrZero(9)=0
+Mol: {a=5000000001} Mod: {p=0.5, q=2.0} max=[q=2.0]
+Mild: {1=[2.5]} empty=[] still 1 key
+Sii: [(1:5), (2:1)] toList=2
+Sl: 8 Si: [1, 3]
