@@ -1,4 +1,5 @@
 Search.min=10 maxLong=10 minTrueLong=5000000000
+Search.maxTrue=2000000000/-2000000000 minTrue=2147483647/-2147483648 minTrueLong=9223372036854775807 maxTrueDouble=true reachDouble=true
 Gray bits=1 calc: 2 states, best 3 / fastCalc: 2 states, best 3
 Gray bits=2 calc: 4 states, best 3 / fastCalc: 4 states, best 3
 Gray bits=3 calc: 8 states, best 7 / fastCalc: 8 states, best 7

@@ -27,6 +27,10 @@ public class CGS_AlgoFixes {
 	public static void main(String[] args) {
 		System.out.println("Search.min=" + Search.min(x -> (x - 10) * (x - 10)) + " maxLong=" + Search.maxLong(x -> -(x - 10) * (x - 10))
 				+ " minTrueLong=" + Search.minTrueLong(x -> x >= 5_000_000_000L));
+		System.out.println("Search.maxTrue=" + Search.maxTrue(x -> x <= 2_000_000_000) + "/" + Search.maxTrue(x -> x <= -2_000_000_000)
+				+ " minTrue=" + Search.minTrue(x -> false) + "/" + Search.minTrue(x -> true) + " minTrueLong=" + Search.minTrueLong(x -> false)
+				+ " maxTrueDouble=" + (Search.maxTrueDouble(x -> x <= 1.0 / 3) <= 1.0 / 3)
+				+ " reachDouble=" + (Math.abs(Search.reachDouble(1e20, x -> x * 3) * 3 / 1e20 - 1) < 1e-12));
 
 		// Gray: all 2^bits states shall be visited; best score = sum of the positive weights among the first bits.
 		for (int bits = 1; bits <= 7; bits++) {

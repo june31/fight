@@ -45,19 +45,23 @@ public class Search {
 		return res;
 	}
 
+	// Unbounded versions: search on the whole range of the type.
+	// If all true, maxTrue returns MAX_VALUE (minTrue returns MIN_VALUE).
+	// If all false, maxTrue returns MIN_VALUE (minTrue returns MAX_VALUE).
+
 	public static int maxTrue(IntPredicate f) {
 		int l = 0;
 		int r = 0;
 		if (f.test(0)) {
-			for (int i = 5; i <= 30; i += 5) {
-				r = (1 << i) - 1;
+			for (int i = 5; i <= 35; i += 5) {
+				r = i > 30 ? Integer.MAX_VALUE : (1 << i) - 1;
 				if (!f.test(r)) break;
 				l = r;
 			}
 			if (l == r) return Integer.MAX_VALUE;
 		} else {
-			for (int i = 5; i <= 30; i += 5) {
-				l = -((1 << i) - 1);
+			for (int i = 5; i <= 35; i += 5) {
+				l = i > 30 ? -Integer.MAX_VALUE : -((1 << i) - 1);
 				if (f.test(l)) break;
 				r = l;
 			}
@@ -76,7 +80,10 @@ public class Search {
 	}
 
 	public static int minTrue(IntPredicate f) {
-		return 1 + maxTrue(x -> !f.test(x));
+		int m = maxTrue(x -> !f.test(x));
+		if (m == Integer.MAX_VALUE) return Integer.MAX_VALUE; // never true
+		if (m == Integer.MIN_VALUE) return Integer.MIN_VALUE; // always true
+		return m + 1;
 	}
 
 	public static long maxTrueLong(LongPredicate f) {
@@ -110,7 +117,10 @@ public class Search {
 	}
 
 	public static long minTrueLong(LongPredicate f) {
-		return 1 + maxTrueLong(x -> !f.test(x));
+		long m = maxTrueLong(x -> !f.test(x));
+		if (m == Long.MAX_VALUE) return Long.MAX_VALUE; // never true
+		if (m == Long.MIN_VALUE) return Long.MIN_VALUE; // always true
+		return m + 1;
 	}
 
 	public static double maxTrueDouble(DoublePredicate f) {
@@ -136,7 +146,7 @@ public class Search {
 		
 		while (true) {
 			double i = (l + r) / 2;
-			if (i == l || i == r) return i; 
+			if (i == l || i == r) return l; // l and r are adjacent: l is the last true value
 			if (f.test(i)) l = i;
 			else r = i;
 		}
@@ -242,6 +252,7 @@ public class Search {
 		double i = l;
 		while (r - l > precision) {
 			i = (l + r) / 2;
+			if (i == l || i == r) break; // adjacent doubles: precision cannot be reached at this magnitude
 			if (increase * f.applyAsDouble(i) <= target) l = i;
 			else r = i;
 		}
