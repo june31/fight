@@ -72,7 +72,7 @@ public class DFSPermutation<A, B extends Copyable<B>> {
 				indexes[depth]++;
 			} else if (r != Integer.MIN_VALUE) depth++;
 			do {
-				while ((1<<indexes[depth] & masks[depth]) != 0) indexes[depth]++;
+				while (indexes[depth] < n && (1L<<indexes[depth] & masks[depth]) != 0) indexes[depth]++;
 				if (indexes[depth] >= n) {
 					depth--;
 					if (depth < 0) break;

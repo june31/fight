@@ -39,7 +39,7 @@ public class Node {
 	public Node(int id) { this("" + id); this.id = id; }
 	public Node(int x, int y) { this("(" + x + "," + y + ")"); this.x = x; this.y = y; }
 	public Node(int x, int y, int z) { this("(" + x + "," + y + "," + z + ")"); this.x = x; this.y = y; this.z = z; }
-	public Node(String name) { this.name = name; all.add(this); stringMap.put(name, this); id = count++; }
+	public Node(String name) { this.name = name; all.add(this); stringMap.putIfAbsent(name, this); id = count++; } // A name keeps referring to its first node
 	public static Ln create(int n) {
 		Ln ns = new Ln();
 		for (int i = 0; i < n; i++) ns.add(new Node());

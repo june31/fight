@@ -35,8 +35,8 @@ public class Utils {
 	}
 
 	public static <A> void shuffle(A[] array) {
-		for (int i = 0; i < array.length; i++) {
-			int rndId = RND.nextInt(array.length);
+		for (int i = array.length - 1; i > 0; i--) { // Fisher-Yates: uniform
+			int rndId = RND.nextInt(i + 1);
 			A temp = array[rndId];
 			array[rndId] = array[i];
 			array[i] = temp;
@@ -48,8 +48,8 @@ public class Utils {
 		for (int i = 0; i < size; i++) {
 			tab[i] = i;
 		}
-		for (int i = 0; i < size; i++) {
-			int rndId = RND.nextInt(size);
+		for (int i = size - 1; i > 0; i--) { // Fisher-Yates: uniform
+			int rndId = RND.nextInt(i + 1);
 			int temp = tab[rndId];
 			tab[rndId] = tab[i];
 			tab[i] = temp;

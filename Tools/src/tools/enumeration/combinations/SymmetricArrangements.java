@@ -16,7 +16,7 @@ public class SymmetricArrangements<A> implements Iterable<List<A>> {
 		for (A a: table) l.add(a);
 		n = table.length;
 		this.c = c;
-		max = n < c ? 0 : n < c ? 0 : f(n) / f(n-c);
+		max = n < c ? 0 : f(n) / ((c<2?1:2) * f(n-c));
 	}
 	
 	public SymmetricArrangements(List<A> list, int c) {

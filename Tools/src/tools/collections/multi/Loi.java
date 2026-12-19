@@ -46,13 +46,13 @@ public class Loi<T> extends ArrayList<OI<T>> {
 
 	public Loi<T> sortedUp() {
 		Loi<T> l = new Loi<>(this);
-		l.sort((s1, s2) -> s1.i - s2.i);
+		l.sort((s1, s2) -> Integer.compare(s1.i, s2.i));
 		return l;
 	}
 
 	public Loi<T> sortedDown() {
 		Loi<T> l = new Loi<>(this);
-		l.sort((s1, s2) -> s2.i - s1.i);
+		l.sort((s1, s2) -> Integer.compare(s2.i, s1.i));
 		return l;
 	}
 

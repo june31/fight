@@ -16,13 +16,11 @@ public class Primes {
         	n >>= Integer.numberOfTrailingZeros(n);
         }
         int c = 3;
-        int max = (int) Math.sqrt(n);
-        while (n > 1 && c <= max) {
+        while (n > 1 && c <= n / c) {
             if (Math.floorMod(n, c) == 0) {
                 l.add(c);
                 n /= c;
                 while (Math.floorMod(n, c) == 0) n /= c;
-                max = (int) Math.sqrt(n);
             }
             c += 2;
         }
@@ -38,13 +36,11 @@ public class Primes {
         	n >>= Long.numberOfTrailingZeros(n);
         }
         long c = 3;
-        int max = (int) Math.sqrt(n);
-        while (n > 1 && c <= max) {
+        while (n > 1 && c <= n / c) {
             if (Math.floorMod(n, c) == 0) {
                 l.add(c);
                 n /= c;
                 while (Math.floorMod(n, c) == 0) n /= c;
-                max = (int) Math.sqrt(n);
             }
             c += 2;
         }
@@ -56,12 +52,10 @@ public class Primes {
 		if (n <= 0) return null;
 		Ll l = new Ll();
         long c = 2;
-        int max = (int) Math.sqrt(n);
-        while (n > 1 && c <= max) {
+        while (n > 1 && c <= n / c) {
             while (Math.floorMod(n, c) == 0) {
                 l.add(c);
                 n /= c;
-                max = (int) Math.sqrt(n);
             }
             c += 1;
         }

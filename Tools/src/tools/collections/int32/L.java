@@ -31,7 +31,7 @@ public class L extends ArrayList<Integer> {
 	public static L rangeExc(int s, int n, int step) {
 		L l = new L();
 		if (step > 0) for (int i = s; i < n; i += step) l.add(i);
-		else for (int i = s; i > n; i -= step) l.add(i);
+		else for (int i = s; i > n; i += step) l.add(i);
 		return l;
 	}
 	public static L rangeInc(int n) { return rangeInc(0, n, 1); }
@@ -39,13 +39,13 @@ public class L extends ArrayList<Integer> {
 	public static L rangeInc(int s, int n, int step) {
 		L l = new L();
 		if (step > 0) for (int i = s; i <= n; i += step) l.add(i);
-		else for (int i = s; i >= n; i -= step) l.add(i);
+		else for (int i = s; i >= n; i += step) l.add(i);
 		return l;
 	}
 	
 	public static L fromChars(String s) {
 		L l = new L();
-		for (char c: s.toCharArray()) l.add(c);
+		for (char c: s.toCharArray()) l.add((int) c);
 		return l;
 	}
 	
@@ -186,7 +186,7 @@ public class L extends ArrayList<Integer> {
 		L l = sortedUp();
 		int n = size();
 		if (n % 2 == 1) return l.get(n / 2);
-		return (l.get(n / 2 - 1) + l.get(n / 2)) / 2d;
+		return ((long) l.get(n / 2 - 1) + l.get(n / 2)) / 2d;
 	}
 
 	public char getC(int index) {
@@ -210,7 +210,7 @@ public class L extends ArrayList<Integer> {
 	}
 
 	public int and() {
-		int x = 0;
+		int x = -1;
 		for (int i: this) x &= i;
 		return x;
 	}
@@ -320,7 +320,8 @@ public class L extends ArrayList<Integer> {
 		return l;
 	}
 	
-	public void add(int... is) {
+	// Named addAll: with exactly 2 ints, add(a, b) would call ArrayList.add(index, element).
+	public void addAll(int... is) {
 		for (int i: is) add(i);
 	}
 	

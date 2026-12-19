@@ -158,7 +158,8 @@ public class Lc extends ArrayList<Character> {
 		return this;
 	}
 	
-	public void add(char... cs) {
+	// Named addAll: with exactly 2 chars, add(a, b) would call ArrayList.add(index, element).
+	public void addAll(char... cs) {
 		for (char c: cs) add(c);
 	}
 	

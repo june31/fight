@@ -1,13 +1,9 @@
 package tools.random;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
 import java.util.SplittableRandom;
 
 import tools.collections.int32.L;
 import tools.collections.pos.Lp;
-import tools.tuple.Pos;
 
 public class RND {
 	private static SplittableRandom r = new SplittableRandom();
@@ -19,34 +15,30 @@ public class RND {
 	public static boolean nextBoolean() { return r.nextBoolean(); }
 	public static double nextDouble(double d) { return r.nextDouble(d); }
 	public static double nextDouble(double d1, double d2) { return r.nextDouble(d1, d2); }
+	// k distinct elements of l (distinct positions), in random order. Reproducible with setSeed.
 	public static L pick(int k, L l) {
-		int n = l.size();
-        if (k > n / 2) {
-    		L result = new L();
-            L numbers = new L();
-            for (int i = 0; i < n; i++) numbers.add(i);
-            Collections.shuffle(numbers);
-            for (int i = 0; i < k; i++) result.add(numbers.get(i));
-            return result;
-        } else {
-            Set<Integer> selectedNumbers = new HashSet<>();
-            while (selectedNumbers.size() < k) selectedNumbers.add(nextInt(n));
-            return new L(selectedNumbers);
-        }
+		L result = new L();
+		for (int i : pickIndexes(k, l.size())) result.add(l.get(i));
+		return result;
 	}
+
 	public static Lp pickPos(int k, Lp l) {
-		int n = l.size();
-    	Lp result = new Lp();
-        if (k > n / 2) {
-            L numbers = new L();
-            for (int i = 0; i < n; i++) numbers.add(i);
-            Collections.shuffle(numbers);
-            for (int i = 0; i < k; i++) result.add(l.get(numbers.get(i)));
-            return result;
-        } else {
-            Set<Pos> selectedPos = new HashSet<>();
-            while (selectedPos.size() < k) selectedPos.add(l.get(nextInt(n)));
-            return new Lp(selectedPos);
-        }
+		Lp result = new Lp();
+		for (int i : pickIndexes(k, l.size())) result.add(l.get(i));
+		return result;
+	}
+
+	// Partial Fisher-Yates: k distinct indexes among 0..n-1.
+	private static int[] pickIndexes(int k, int n) {
+		if (k < 0 || k > n) throw new IllegalArgumentException("Cannot pick " + k + " elements among " + n + ".");
+		int[] t = new int[n];
+		for (int i = 0; i < n; i++) t[i] = i;
+		for (int i = 0; i < k; i++) {
+			int j = i + r.nextInt(n - i);
+			int tmp = t[i];
+			t[i] = t[j];
+			t[j] = tmp;
+		}
+		return java.util.Arrays.copyOf(t, k);
 	}
 }

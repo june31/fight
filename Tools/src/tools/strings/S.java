@@ -73,6 +73,7 @@ public class S {
 	}
 
 	public static int count(String s, String sub) {
+		if (sub.isEmpty()) throw new IllegalArgumentException("Cannot count empty strings.");
 		int n = 0;
 		int p = 0;
 		int i;

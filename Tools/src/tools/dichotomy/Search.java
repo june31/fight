@@ -109,8 +109,8 @@ public class Search {
 		return res;
 	}
 
-	public static int minTrueLong(LongPredicate f) {
-		return 1 + maxTrue(x -> !f.test(x));
+	public static long minTrueLong(LongPredicate f) {
+		return 1 + maxTrueLong(x -> !f.test(x));
 	}
 
 	public static double maxTrueDouble(DoublePredicate f) {
@@ -148,11 +148,11 @@ public class Search {
 	}
 
 	public static int min(IntUnaryOperator valleyFunction) {
-		return Search.maxTrue(i -> valleyFunction.applyAsInt(i) > valleyFunction.applyAsInt(i+1));
+		return Search.maxTrue(i -> valleyFunction.applyAsInt(i) > valleyFunction.applyAsInt(i+1)) + 1;
 	}
 
 	public static long maxLong(LongUnaryOperator mountainFunction) {
-		return Search.maxTrueLong(l -> mountainFunction.applyAsLong(l) < mountainFunction.applyAsLong(l+1));
+		return Search.maxTrueLong(l -> mountainFunction.applyAsLong(l) < mountainFunction.applyAsLong(l+1)) + 1;
 	}
 
 	public static LL minLong(LongUnaryOperator valleyFunction) {

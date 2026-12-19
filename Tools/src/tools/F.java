@@ -539,21 +539,16 @@ public class F {
 		}
 	}
 	
+	// Reorders lists so that list[i] becomes the former list[indexes[i]] (e.g. indexes from Table.indexes).
+	// Then indexes becomes the identity.
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static void orderOnIndexes(List<Integer> indexes, List... lists) {
 		int n = indexes.size();
-		for (int i = 0; i < n - 1; i++) {
-			int x = indexes.get(i);
-			if (x != i) {
-				for (List list : lists) {
-					Object t = list.get(x);
-					list.set(x, list.get(i));
-					list.set(i, t);
-				}
-				indexes.set(i, i);
-				indexes.set(x, x);
-			}
+		for (List list : lists) {
+			Object[] old = list.toArray();
+			for (int i = 0; i < n; i++) list.set(i, old[indexes.get(i)]);
 		}
+		for (int i = 0; i < n; i++) indexes.set(i, i);
 	}
 
 	public static int[] stats0(int n, int[] tab) {

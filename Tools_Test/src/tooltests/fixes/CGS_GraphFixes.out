@@ -1,0 +1,4 @@
+Dijkstra: [0, 3, 2147483647, 2147483647]
+DijkstraWGraph: 0 1 1 2
+Node registry kept: true, copy distinct: true
+removeLinksSingle: links=0 parents=0

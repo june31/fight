@@ -226,15 +226,11 @@ public class Scan {
 		return t;
 	}
 
+	// Map with one separator between cells, such as "# . #": cells are at even positions.
 	public static int[][] readMapRawSpaced() {
 		String[] table = readRaw();
 		if (table == null) return null;
-		int[][] t = new int[table.length][table[0].length()];
-		for (int i = 0; i < table.length; i+=2) {
-			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length; j++) t[i][j] = bytes[j];
-		}
-		return t;
+		return toSpacedMap(table);
 	}
 	
 	public static int[][] readMap(int l) {
@@ -252,11 +248,14 @@ public class Scan {
 	}
 
 	public static int[][] readMapSpaced(int l) {
-		String[] table = readLines(l);
-		int[][] t = new int[l][table[0].length()];
-		for (int i = 0; i < l; i++) {
+		return toSpacedMap(readLines(l));
+	}
+
+	private static int[][] toSpacedMap(String[] table) {
+		int[][] t = new int[table.length][(table[0].length() + 1) / 2];
+		for (int i = 0; i < table.length; i++) {
 			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length; j+=2) t[i][j/2] = bytes[j];
+			for (int j = 0; j < bytes.length && j / 2 < t[i].length; j += 2) t[i][j / 2] = bytes[j];
 		}
 		return t;
 	}
@@ -313,7 +312,7 @@ public class Scan {
 
 	public static int[][] readMapIntSpaced(int n) {
 		String[] table = readLines(n);
-		int[][] t = new int[n][table[0].length()];
+		int[][] t = new int[n][table[0].strip().split("\\s+").length];
 		for (int l = 0; l < n; l++) {
 			String line = table[l].strip();
 			String[] vs = line.split("\\s+");
@@ -332,7 +331,7 @@ public class Scan {
 
 	public static int[][] readMapIntCLSpaced() {
 		Scan.readInt();
-		return readMapSpaced();
+		return readMapIntSpaced(Scan.readInt());
 	}
 	
 	public static int readOnce() {

@@ -23,7 +23,7 @@ public class LLi extends ArrayList<L> {
 		LLi lli = new LLi();
 		for (String s: ls) {
 			L l = new L();
-			for (char c: s.toCharArray()) l.add(c);
+			for (char c: s.toCharArray()) l.add((int) c);
 			lli.add(l);
 		}
 		return lli;

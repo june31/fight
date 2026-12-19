@@ -34,7 +34,7 @@ public class Ld extends ArrayList<Double> {
 	public static Ld rangeExc(double s, double n, double step) {
 		Ld l = new Ld();
 		if (step > 0) for (double i = s; i < n; i += step) l.add(i);
-		else for (double i = s; i > n; i -= step) l.add(i);
+		else for (double i = s; i > n; i += step) l.add(i);
 		return l;
 	}
 	public static Ld rangeInc(double n) { return rangeInc(0, n, 1); }
@@ -42,11 +42,11 @@ public class Ld extends ArrayList<Double> {
 	public static Ld rangeInc(double s, double n, double step) {
 		Ld l = new Ld();
 		if (step > 0) for (double i = s; i <= n; i += step) l.add(i);
-		else for (double i = s; i >= n; i -= step) l.add(i);
+		else for (double i = s; i >= n; i += step) l.add(i);
 		return l;
 	}
 	
-	public double g(int i) { return get(i); }
+	public double g(int i) { return get(Math.floorMod(i, size())); }
 	
 	public Ld mapped(DoubleUnaryOperator f) {
 		Ld l = new Ld();

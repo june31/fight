@@ -110,13 +110,13 @@ public class Lds extends ArrayList<DS> {
 	}
 
 	public DS min() {
-		DS min = new DS(Integer.MAX_VALUE, null);
+		DS min = new DS(Double.POSITIVE_INFINITY, null);
 		for (DS DS : this) if (DS.d < min.d) min = DS;
 		return min;
 	}
 
 	public DS max() {
-		DS max = new DS(Integer.MIN_VALUE, null);
+		DS max = new DS(Double.NEGATIVE_INFINITY, null);
 		for (DS DS : this) if (DS.d > max.d) max = DS;
 		return max;
 	}

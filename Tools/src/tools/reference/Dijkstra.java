@@ -22,6 +22,7 @@ public class Dijkstra {
 					u = v;
 				}
 			}
+			if (u == -1) break; // Remaining nodes are unreachable
 			set[u] = true;
 			for (int v = 0; v < n; v++)
 				if (!set[v] && g[u][v] != 0 && dist[u] != Integer.MAX_VALUE && dist[u] + g[u][v] < dist[v])

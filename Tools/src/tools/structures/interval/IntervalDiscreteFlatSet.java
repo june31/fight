@@ -14,6 +14,10 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 	
 	public IntervalDiscreteFlatSet() {}
 
+	// Last interval starting at or before a, whatever its end. Note: floor(new LL(a, b)) would miss
+	// an interval starting at a and ending after b, because LL are ordered by start, then by end.
+	private LL floorStart(long a) { return floor(new LL(a, Long.MAX_VALUE)); }
+
 	public IntervalDiscreteFlatSet(Collection<LL> col) { addAll(col); }
 
 	public void add(long a, long b) { add(new LL(a, b)); }
@@ -21,7 +25,7 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 		boolean result = false;
 		
 		// First process the floor 
-		LL floor = floor(toAdd);
+		LL floor = floorStart(toAdd.a);
 		
 		// If floor is null or too low, create a new 'floor' that will grow to the right.
 		if (floor == null || floor.b < toAdd.a - 1) {
@@ -49,7 +53,7 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 		IntervalDiscreteFlatSet extracted = new IntervalDiscreteFlatSet();
 		
 		// First process the floor
-		LL floor = floor(toAdd);
+		LL floor = floorStart(toAdd.a);
 
 		// If floor is null or too low, create a new 'floor' that will grow to the right.
 		long f;
@@ -79,7 +83,7 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 	public void remove(long a, long b) { remove(new LL(a, b)); }
 	public void remove(LL toRemove) {
 		// First process the floor, then process the rest. 
-		LL floor = floor(toRemove);
+		LL floor = floorStart(toRemove.a);
 		NavigableSet<LL> rest;
 		
 		// If floor is null, the 'rest' is the whole set.
@@ -110,7 +114,7 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 	public IntervalDiscreteFlatSet removeAndExtract(LL toRemove) {
 		IntervalDiscreteFlatSet extracted = new IntervalDiscreteFlatSet();
 		// First process the floor, then process the rest. 
-		LL floor = floor(toRemove);
+		LL floor = floorStart(toRemove.a);
 		NavigableSet<LL> rest;
 		
 		// If floor is null, the 'rest' is the whole set.
@@ -167,14 +171,14 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 	public boolean contains(long l) { return contains(new LL(l, l)); }
 	public boolean contains(long l1, long l2) { return contains(new LL(l1, l2)); }
 	public boolean contains(LL r) {
-		LL floor = floor(r);
+		LL floor = floorStart(r.a);
 		if (floor == null) return false;
 		return floor.a <= r.a && floor.b >= r.b;
 	}
 	
 	public boolean intersects(long l1, long l2) { return intersects(new LL(l1, l2)); }
 	public boolean intersects(LL r) {
-		LL floor = floor(r);
+		LL floor = floorStart(r.a);
 		if (floor != null && floor.b + 1 > r.a) return true;
 		LL ceil = ceiling(r);
 		if (ceil != null && ceil.a - 1 < r.b) return true;

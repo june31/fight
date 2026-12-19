@@ -16,7 +16,7 @@ public class ScanLll {
 		Lll l = new Lll();
 		try {
 			long[] vals;
-			while ((vals = Scan.readLongLine()).length != 0) l.add(new LL(vals[0], vals[1]));
+			while ((vals = Scan.readLongLine()).length != 0) for (int i = 0; i + 1 < vals.length; i += 2) l.add(new LL(vals[i], vals[i + 1]));
 		} catch (Throwable t) {}
 		return l;
 	}

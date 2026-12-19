@@ -36,7 +36,7 @@ public class Ll extends ArrayList<Long> {
 	public static Ll rangeExc(int s, int n, int step) {
 		Ll l = new Ll();
 		if (step > 0) for (int i = s; i < n; i += step) l.add(i);
-		else for (int i = s; i > n; i -= step) l.add(i);
+		else for (int i = s; i > n; i += step) l.add(i);
 		return l;
 	}
 	public static Ll rangeInc(int n) { return rangeInc(0, n, 1); }
@@ -44,11 +44,11 @@ public class Ll extends ArrayList<Long> {
 	public static Ll rangeInc(int s, int n, int step) {
 		Ll l = new Ll();
 		if (step > 0) for (int i = s; i <= n; i += step) l.add(i);
-		else for (int i = s; i >= n; i -= step) l.add(i);
+		else for (int i = s; i >= n; i += step) l.add(i);
 		return l;
 	}
 
-	public long g(int i) { return get(i); }
+	public long g(int i) { return get(Math.floorMod(i, size())); }
 
 	public Ll mapped(LongUnaryOperator f) {
 		Ll l = new Ll();
@@ -164,7 +164,7 @@ public class Ll extends ArrayList<Long> {
 	}
 
 	public long and() {
-		long x = 0;
+		long x = -1;
 		for (long i: this) x &= i;
 		return x;
 	}
@@ -275,7 +275,7 @@ public class Ll extends ArrayList<Long> {
 		Ll l = sortedUp();
 		int n = size();
 		if (n % 2 == 1) return l.get(n / 2);
-		return (l.get(n / 2 - 1) + l.get(n / 2)) / 2d;
+		return l.get(n / 2 - 1) / 2d + l.get(n / 2) / 2d;
 	}
 	
 	public static Ll zeros(int n) {

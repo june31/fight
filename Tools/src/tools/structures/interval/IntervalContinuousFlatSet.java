@@ -14,6 +14,10 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 	
 	public IntervalContinuousFlatSet() {}
 
+	// Last interval starting at or before a, whatever its end. Note: floor(new DD(a, b)) would miss
+	// an interval starting at a and ending after b, because DD are ordered by start, then by end.
+	private DD floorStart(double a) { return floor(new DD(a, Double.POSITIVE_INFINITY)); }
+
 	public IntervalContinuousFlatSet(Collection<DD> col) { addAll(col); }
 
 	public void add(double a, double b) { add(new DD(a, b)); }
@@ -21,7 +25,7 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 		boolean result = false;
 		
 		// First process the floor 
-		DD floor = floor(toAdd);
+		DD floor = floorStart(toAdd.a);
 		
 		// If floor is null or too low, create a new 'floor' that will grow to the right.
 		if (floor == null || floor.b < toAdd.a) {
@@ -49,7 +53,7 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 		IntervalContinuousFlatSet extracted = new IntervalContinuousFlatSet();
 		
 		// First process the floor
-		DD floor = floor(toAdd);
+		DD floor = floorStart(toAdd.a);
 
 		// If floor is null or too low, create a new 'floor' that will grow to the right.
 		
@@ -79,7 +83,7 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 	public void remove(double a, double b) { remove(new DD(a, b)); }
 	public void remove(DD toRemove) {
 		// First process the floor, then process the rest. 
-		DD floor = floor(toRemove);
+		DD floor = floorStart(toRemove.a);
 		NavigableSet<DD> rest;
 		
 		// If floor is null, the 'rest' is the whole set.
@@ -110,7 +114,7 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 	public IntervalContinuousFlatSet removeAndExtract(DD toRemove) {
 		IntervalContinuousFlatSet extracted = new IntervalContinuousFlatSet();
 		// First process the floor, then process the rest. 
-		DD floor = floor(toRemove);
+		DD floor = floorStart(toRemove.a);
 		NavigableSet<DD> rest;
 		
 		// If floor is null, the 'rest' is the whole set.
@@ -167,14 +171,14 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 	public boolean contains(double l) { return contains(new DD(l, l)); }
 	public boolean contains(double l1, double l2) { return contains(new DD(l1, l2)); }
 	public boolean contains(DD r) {
-		DD floor = floor(r);
+		DD floor = floorStart(r.a);
 		if (floor == null) return false;
 		return floor.a <= r.a && floor.b >= r.b;
 	}
 	
 	public boolean intersects(double l1, double l2) { return intersects(new DD(l1, l2)); }
 	public boolean intersects(DD r) {
-		DD floor = floor(r);
+		DD floor = floorStart(r.a);
 		if (floor != null && floor.b > r.a) return true;
 		DD ceil = ceiling(r);
 		if (ceil != null && ceil.a < r.b) return true;

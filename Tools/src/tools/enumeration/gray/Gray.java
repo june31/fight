@@ -20,7 +20,7 @@ public class Gray {
 			Runnable fastSwitch0, Runnable fastSwitch1, Runnable fastSwitch2,
 			Runnable fastSwitch3, Runnable fastSwitch4, Runnable fastSwitch5, IntConsumer fastSwitchN) {
 		
-		if (bits < 5) return calc(bits, scorer, fastSwitchN);
+		if (bits < 6) return calc(bits, scorer, highScorer, fastSwitchN); // The loop below handles 6 bits at once
 		int score;
 		int highScore = Integer.MIN_VALUE;
 		long highGray = 0;
@@ -813,14 +813,17 @@ public class Gray {
 		long gray = 0;
 		long max = (1l << bits) / 2;
 
-		for (long l = 1; l < max; l++) {
-			score = scorer.getAsInt();
-			if (score > highScore) {
-				highScore = score;
-				highGray = gray;
-				li = new LI(highGray, highScore);
-				if (highScorer != null) highScorer.accept(li);
-				if (highScore == Integer.MAX_VALUE) return li;
+		// Each loop visits 2 states: 2 * max = 2^bits states, state 0 being scored above.
+		for (long l = 0; l < max; l++) {
+			if (l > 0) {
+				score = scorer.getAsInt();
+				if (score > highScore) {
+					highScore = score;
+					highGray = gray;
+					li = new LI(highGray, highScore);
+					if (highScorer != null) highScorer.accept(li);
+					if (highScore == Integer.MAX_VALUE) return li;
+				}
 			}
 			gray ^= 1;
 			fastSwitch.accept(0);
@@ -832,6 +835,7 @@ public class Gray {
 				if (highScorer != null) highScorer.accept(li);
 				if (highScore == Integer.MAX_VALUE) return li;
 			}
+			if (l == max - 1) break;
 			int grayBit = Long.numberOfTrailingZeros(gray) + 1;
 			gray ^= 1l << grayBit;
 			fastSwitch.accept(grayBit);

@@ -86,7 +86,7 @@ public class ParallelEngine<V> {
 				previousHighScoreTime = now;
 				long duration = now - start;
 				System.out.println("New best score from thread " + threadNb + " at time="
-						+ (duration / 1000) + "." + (duration % 1000) + "s: " + score);
+						+ String.format("%d.%03d", duration / 1000, duration % 1000) + "s: " + score);
 			}
 			if (runnable != null) runnable.run();
 		}

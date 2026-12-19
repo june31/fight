@@ -8,9 +8,9 @@ public class SparseTableDouble {
 	private int n;
 	private BiFunction<Double, Double, Double> func;
 	
-	public SparseTableDouble(long[] vals, BiFunction<Double, Double, Double> f) { this(vals, 0d, f); }
+	public SparseTableDouble(double[] vals, BiFunction<Double, Double, Double> f) { this(vals, 0d, f); }
 	
-	public SparseTableDouble(long[] vals, double def, BiFunction<Double, Double, Double> f) {
+	public SparseTableDouble(double[] vals, double def, BiFunction<Double, Double, Double> f) {
 		defaultValue = def;
 		func = f;
 		n = vals.length;

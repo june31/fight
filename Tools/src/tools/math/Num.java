@@ -47,7 +47,7 @@ public class Num {
 	}
 
 	public static long lcm(int a, int b) {
-		return a * b / gcd(a, b);
+		return lcm((long) a, (long) b);
 	}
 
 	public static long lcm(int... xs) {
@@ -57,7 +57,8 @@ public class Num {
 	}
 
 	public static long lcm(long a, long b) {
-		return a * b / gcd(a, b);
+		if (a == 0 || b == 0) return 0;
+		return Math.abs(a / gcd(a, b) * b); // Divide first to avoid an overflow
 	}
 
 	public static long lcm(long... xs) {

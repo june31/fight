@@ -141,7 +141,7 @@ public class Lb extends ArrayList<Boolean> {
 	}
 
 	public Lb subbed(int start, int end) {
-		while (start < 0) end += size();
+		while (start < 0) start += size();
 		while (end < 0) end += size();
 		Lb sub = new Lb();
 		for (int i = start; i < end; i++) sub.add(get(i));
@@ -149,7 +149,7 @@ public class Lb extends ArrayList<Boolean> {
 	}
 	
 	public Lb subbed(int start, int end, int step) {
-		while (start < 0) end += size();
+		while (start < 0) start += size();
 		while (end < 0) end += size();
 		Lb sub = new Lb();
 		if (step > 0) for (int i = start; i < end; i += step) sub.add(get(i));

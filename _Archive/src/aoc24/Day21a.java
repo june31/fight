@@ -47,10 +47,10 @@ public class Day21a {
 						Lp lp = bp.shortestPath();
 						L ld = new L();
 						for (int i = 0; i < lp.size()-1; i++) {
-							if (lp.get(i+1).c > lp.get(i).c) ld.add('>');
-							if (lp.get(i+1).c < lp.get(i).c) ld.add('<');
-							if (lp.get(i+1).l > lp.get(i).l) ld.add('v');
-							if (lp.get(i+1).l < lp.get(i).l) ld.add('^');
+							if (lp.get(i+1).c > lp.get(i).c) ld.add((int) '>');
+							if (lp.get(i+1).c < lp.get(i).c) ld.add((int) '<');
+							if (lp.get(i+1).l > lp.get(i).l) ld.add((int) 'v');
+							if (lp.get(i+1).l < lp.get(i).l) ld.add((int) '^');
 						}
 						if (ld.size() == 4 && ld.first() == ld.get(2)) {
 							S.o(ld.joinC());
@@ -67,7 +67,7 @@ public class Day21a {
 						default -> ld;
 						};
 						//ld = q ? ld.sortedUp() : ld.sortedDown();;
-						ld.add('A');
+						ld.add((int) 'A');
 						mpin.put("" + ((char) pin[l][c]) + ((char) pin[y][x]), ld);
 					}
 				}
@@ -90,10 +90,10 @@ public class Day21a {
 						Lp lp = bm.shortestPath();
 						L ld = new L();
 						for (int i = 0; i < lp.size()-1; i++) {
-							if (lp.get(i+1).c > lp.get(i).c) ld.add('>');
-							if (lp.get(i+1).c < lp.get(i).c) ld.add('<');
-							if (lp.get(i+1).l > lp.get(i).l) ld.add('v');
-							if (lp.get(i+1).l < lp.get(i).l) ld.add('^');
+							if (lp.get(i+1).c > lp.get(i).c) ld.add((int) '>');
+							if (lp.get(i+1).c < lp.get(i).c) ld.add((int) '<');
+							if (lp.get(i+1).l > lp.get(i).l) ld.add((int) 'v');
+							if (lp.get(i+1).l < lp.get(i).l) ld.add((int) '^');
 						}
 						//if (!ld.isEmpty()) ld = ld.first() == ld.last() ? ld.sortedDown() : ld.sortedUp();
 						//ld = q ? ld.sortedUp() : ld.sortedDown();;
@@ -101,7 +101,7 @@ public class Day21a {
 							//S.o(ld.joinC());
 						}
 						if (ld.joinC().equals("<v<")) ld = new L("v<<".toCharArray());
-						ld.add('A');
+						ld.add((int) 'A');
 						mmv.put("" + ((char) move[l][c]) + ((char) move[y][x]), ld);
 					}
 				}

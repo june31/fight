@@ -81,7 +81,7 @@ public class Table {
 		for (int i = 0; i < walled.length; i++) {
 			for (int j = 0; j < walled[0].length; j++) {
 				walled[i][j][0] = x;
-				walled[i][j][t.length + 1] = x;
+				walled[i][j][t[0][0].length + 1] = x;
 			}
 		}
 		for (int i = 0; i < t.length; i++)
@@ -669,7 +669,7 @@ public class Table {
     	for (int i = 0; i < t.length; i++) {
 			ii[i] = new II(i, t[i]);
 		}
-    	Arrays.sort(ii, (i1, i2) -> i1.v - i2.v);
+    	Arrays.sort(ii, (i1, i2) -> Integer.compare(i1.v, i2.v));
     	int[] ind = new int[t.length];
     	for (int i = 0; i < t.length; i++) {
     		ind[i] = ii[i].i;
@@ -701,7 +701,7 @@ public class Table {
 	public static int[][] expand(int[] t, int nl) {
 		int nc = t.length / nl;
 		int[][] res = new int[nl][nc];
-		for (int i = 0; i < nl; i++) for (int j = 0; j < nc; j++) res[i][j] = t[i * nl + j];
+		for (int i = 0; i < nl; i++) for (int j = 0; j < nc; j++) res[i][j] = t[i * nc + j];
 		return res;
 	}
 

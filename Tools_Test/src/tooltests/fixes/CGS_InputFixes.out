@@ -1,0 +1,7 @@
+readMapSpaced: [[35, 46, 35], [46, 35, 46]]
+readMapIntCLSpaced: [[1, 2], [3, 4]]
+ScanLll.readRaw: [[1,2], [3,4], [5,6]]
+ScanLiii.readRaw: 3 triples
+readMapRawSpaced: [[35, 46, 35], [46, 35, 46]]
+Table.expand: [[1, 2, 3], [4, 5, 6]]
+Table.wall 3D: 9 0 9 9

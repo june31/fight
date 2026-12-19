@@ -69,13 +69,13 @@ public class Lsi extends ArrayList<SI> {
 
 	public Lsi sortedUp() {
 		Lsi l = new Lsi(this);
-		l.sort((s1, s2) -> s1.i - s2.i);
+		l.sort((s1, s2) -> Integer.compare(s1.i, s2.i));
 		return l;
 	}
 
 	public Lsi sortedDown() {
 		Lsi l = new Lsi(this);
-		l.sort((s1, s2) -> s2.i - s1.i);
+		l.sort((s1, s2) -> Integer.compare(s2.i, s1.i));
 		return l;
 	}
 

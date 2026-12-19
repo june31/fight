@@ -56,10 +56,10 @@ public class DFSFastSubSet<A, B extends Copyable<B>> {
 			if ((bestEffort && max < r) || r == Double.POSITIVE_INFINITY) {
 				max = r;
 				best.clear();
-				for (int h = 0; h < n; h++) if ((mask & 1<<h) != 0) best.add(t[h]);
+				for (int h = 0; h < n; h++) if ((mask & 1L<<h) != 0) best.add(t[h]);
 			}
 			if (r > Double.NEGATIVE_INFINITY) validNodes++;
-			if (bit == 1<<(n-1)) {
+			if (bit == 1L<<(n-1)) {
 				mask ^= bit;
 				bit = Long.highestOneBit(mask);
 				if (bit == 0) return bestEffort ? best : null;

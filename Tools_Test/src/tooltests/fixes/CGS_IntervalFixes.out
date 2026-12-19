@@ -1,0 +1,6 @@
+Discrete contains(0)=true contains(0,5)=true contains(0,11)=false
+Discrete after adds: [[0,37]] contains(10)=true
+Discrete addAndExtract(32,40): [[38,40]] -> [[0,40]]
+Discrete removeAndExtract(0,3): [[0,3]] -> [[4,40]], size 37
+Discrete intersects(4,4)=true intersects(41,50)=false
+Continuous contains(0,5)=true contains(0,10.5)=false

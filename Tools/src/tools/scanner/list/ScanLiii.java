@@ -15,7 +15,7 @@ public class ScanLiii {
 		Liii l = new Liii();
 		try {
 			int[] vals;
-			while ((vals = Scan.readIntLine()).length != 0) l.add(new III(vals[0], vals[1], vals[2]));
+			while ((vals = Scan.readIntLine()).length != 0) for (int i = 0; i + 2 < vals.length; i += 3) l.add(new III(vals[i], vals[i + 1], vals[i + 2]));
 		} catch (Throwable t) {}
 		return l;
 	}

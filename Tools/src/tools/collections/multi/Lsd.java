@@ -110,13 +110,13 @@ public class Lsd extends ArrayList<SD> {
 	}
 
 	public SD min() {
-		SD min = new SD(null, Integer.MAX_VALUE);
+		SD min = new SD(null, Double.POSITIVE_INFINITY);
 		for (SD SD : this) if (SD.d < min.d) min = SD;
 		return min;
 	}
 
 	public SD max() {
-		SD max = new SD(null, Integer.MIN_VALUE);
+		SD max = new SD(null, Double.NEGATIVE_INFINITY);
 		for (SD SD : this) if (SD.d > max.d) max = SD;
 		return max;
 	}

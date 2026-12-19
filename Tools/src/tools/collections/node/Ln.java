@@ -43,7 +43,7 @@ public class Ln extends ArrayList<Node> {
 	public void addLinksSingle(LLink lk) { for (Link l: lk) { l.a.links.add(l.b); l.b.parents.add(l.a); } }
 	public void removeLinkSingle(Node from, Node to) { from.links.remove(to); to.parents.remove(from); }
 	public void removeLinkSingle(Link l) { l.a.links.remove(l.b); l.b.parents.remove(l.a); }
-	public void removeLinksSingle(LLink lk) { for (Link l: lk) { l.a.links.remove(l.b); l.b.links.remove(l.a); } }
+	public void removeLinksSingle(LLink lk) { for (Link l: lk) { l.a.links.remove(l.b); l.b.parents.remove(l.a); } }
 
 	public void addLinkDual(Node from, Node to) { from.links.add(to); to.links.add(from); }
 	public void addLinkDual(Link l) { l.a.links.add(l.b); l.b.links.add(l.a); }

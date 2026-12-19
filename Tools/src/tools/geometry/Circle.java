@@ -9,10 +9,8 @@ public class Circle {
         double y = ((x1 * x1 + y1 * y1) * (x3 - x2) + (x2 * x2 + y2 * y2) * (x1 - x3) + (x3 * x3 + y3 * y3) * (x2 - x1)) / d;
         return new double[]{x, y};
     }
+	// x = column, y = line. Computed in double: int products overflow for coordinates above ~1000.
 	public static double[] findCenter(Pos p1, Pos p2, Pos p3) {
-        double d = 2 * (p1.c * (p2.l - p3.l) + p2.c * (p3.l - p1.l) + p3.c * (p1.l - p2.l));
-        double x = ((p1.c * p1.c + p1.l * p1.l) * (p2.l - p3.l) + (p2.c * p2.c + p2.l * p2.l) * (p3.l - p1.l) + (p3.c * p3.c + p3.l * p3.l) * (p1.l - p2.l)) / d;
-        double y = ((p1.c * p1.c + p1.l * p1.l) * (p3.c - p2.c) + (p2.c * p2.c + p2.l * p2.l) * (p1.c - p3.c) + (p3.c * p3.c + p3.l * p3.l) * (p2.c - p1.c)) / d;
-        return new double[]{x, y};
-    }
+		return findCenter(p1.c, p1.l, p2.c, p2.l, p3.c, p3.l);
+	}
 }
