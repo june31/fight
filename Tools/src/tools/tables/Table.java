@@ -44,7 +44,11 @@ public class Table {
 	public static int[][] wall(int[][] t, int x) {
 		return wall(t, 1, x);
 	}
-
+	
+	public static int[][] wall(int[][] t) {
+		return wall(t, 1, '#');
+	}
+	
 	public static int[][] wall(int[][] t, int thickness, int x) {
 		int[][] walled = new int[t.length + 2*thickness][t[0].length + 2*thickness];
 		for (int i = 0; i < walled[0].length; i++) {
@@ -62,6 +66,17 @@ public class Table {
 		for (int i = 0; i < t.length; i++)
 			for (int j = 0; j < t[0].length; j++) walled[i+thickness][j+thickness] = t[i][j];
 		return walled;
+	}
+	
+	public static int[][] shrink(int[][] t, int x) {
+		int[][] shrk = new int[t.length - 2*x][t[0].length - 2*x];
+		for (int i = 0; i < shrk.length; i++)
+			for (int j = 0; j < shrk[0].length; j++) shrk[i][j] = t[i+x][j+x];
+		return shrk;
+	}
+	
+	public static int[][] shrink(int[][] t) {
+		return shrink(t, 1);
 	}
 	
 	public static int[][][] wall(int[][][] t, int x) {
@@ -772,5 +787,9 @@ public class Table {
 	    }
 	    return invertedMap;
 	}
-
+	public static void replace(int[][] map, int a, int b) {
+		for (int l = 0; l < map.length; l++)
+			for (int c = 0; c < map[0].length; c++)
+				if (map[l][c] == a) map[l][c] = b;
+	}
 }
