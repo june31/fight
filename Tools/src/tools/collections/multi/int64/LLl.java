@@ -2,6 +2,9 @@ package tools.collections.multi.int64;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashSet;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 import tools.collections.int64.Ll;
@@ -58,4 +61,24 @@ public class LLl extends ArrayList<Ll> {
 		for (Ll l: this) lll.add(l.copy());
 		return lll;
 	}
+
+	public static LLl of(Ll... t) {
+		LLl l = new LLl();
+		for (Ll e: t) l.add(e);
+		return l;
+	}
+
+	public Ll g(int i) { return get(Math.floorMod(i, size())); }
+
+	public LLl mapped(Function<Ll, Ll> f) {
+		LLl l = new LLl();
+		for (Ll e: this) l.add(f.apply(e));
+		return l;
+	}
+
+	public void foreach(Consumer<Ll> c) {
+		for (Ll e: this) c.accept(e);
+	}
+
+	public LLl distinct() { return new LLl(new LinkedHashSet<>(this)); }
 }

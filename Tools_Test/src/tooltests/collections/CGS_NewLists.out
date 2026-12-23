@@ -1,0 +1,18 @@
+LLp: [[(0:1), (2:3)], [(4:5)]] 3 3 2 [(4:5)]
+LLb: [01, 0]
+LLd: [3.0]
+LLc: [[e, r, b, r, a], [b, a], [e, r, b, r, a], [l, o, s], [e, b, u, c]]
+LLo: [[a, b], [c]] true
+LLi: [[1], [2]] [2]
+LLl: [[1], [3, 2]]
+LLs: [[arbre, ab, arbre, sol, cube]]
+LLn: 2
+Lio: [(2:ab), (3:sol), (4:cube), (5:arbre), (5:arbre)] [arbre, arbre, cube, sol, ab] [5, 2, 5, 3, 4] (2:ab) (5:arbre) 19 4.0
+Lio.subbed: [(5:arbre), (5:arbre), (4:cube)] [(3:sol), (5:arbre), (2:ab), (5:arbre)] 5
+Loo: [(y:(3:4)), (x:(1:2))] [x, y] [(1:2), (3:4)] (x:(1:2))
+Liil: [(1,2:7), (1,3:1099511627776), (2,1:5)] [(1,3:1099511627776), (1,2:7), (2,1:5)] 2
+Sc: abcelorsu [a, b]
+So: [(0:5), (1:1)]
+Sp3: [(0:9:9), (1:2:0), (1:2:3)]
+Sis: [(1:a), (1:b), (2:a)]
+Ssi: [(a:1), (a:2), (b:1)]

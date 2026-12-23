@@ -5,7 +5,7 @@ public class IIL {
 	public int col;
 	public long value;
 	public IIL() {}
-	public IIL(int i, int j, long v) { this.line = i; this.col = i; value = v; }
+	public IIL(int i, int j, long v) { this.line = i; this.col = j; value = v; }
 	public String toString() { return "(" + line + "," + col + ":" + value + ")"; }
 	public int hashCode() {	return Integer.rotateLeft(line, 10) ^ Integer.rotateLeft(col, 20) ^ (int) value; }
 	public boolean equals(Object obj) {

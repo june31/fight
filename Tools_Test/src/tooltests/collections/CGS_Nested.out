@@ -1,0 +1,25 @@
+SLi: [[1, 2], [2, 1]] 2 true
+SSi: [[1, 2]] 1 true
+LSi: 2 2 0 2 true
+SLl: [[1, 2], [2, 1]] 2 true
+SSl: [[1, 2]] 1 true
+LSl: 2 2 0 2 true
+SLd: [[1.0, 2.0], [2.0, 1.0]] 2 true
+SSd: [[1.0, 2.0]] 1 true
+LSd: 2 2 0 2 true
+SLs: [[a, b], [b, a]] 2 true
+SSs: [[a, b]] 1 true
+LSs: 2 2 0 2 true
+SLc: [[a, b], [b, a]] 2 true
+SSc: [[a, b]] 1 true
+LSc: 2 2 0 2 true
+SLb: [10, 01] 2 true
+SLp: [[(1:2), (3:4)], [(3:4), (1:2)]] 2 true
+SSp: [[(1:2), (3:4)]] 1 true
+LSp: 2 2 0 2 true
+SLn: 2 2 true
+SSn: 1 1 true
+LSn: 2 2 0 2 true
+SLo: [[a, b], [b, a]] 2 true
+SSo: [[a, b]] 1 true
+LSo: 2 2 0 2 true

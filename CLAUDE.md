@@ -34,6 +34,10 @@ The owner writes in French: answer in French.
 - Lists: `L` (int), `Ll`, `Ld`, `Ls`, `Lc`, `Lb`, `Lp`, `Ln`, `Lo<T>`; pair lists `L` + 2 letters (`Lis` = list of `IS`).
 - Sets: `Si`, `Sl`, `Sd`, `Ss`, `Sp`, `Sn`, `Sii`... Maps: `M` + key + value (`Msi` = String -> Integer);
   a value `l?` is a list (`Mili` = Integer -> L), `s?` a set (`Mssi` = String -> Si).
+- Nested: `LL?` list of lists (`LLp` = list of `Lp`); in `tools.collections.nested`, `LS?` list of sets,
+  `SL?` set of lists, `SS?` set of sets (`SSi` = set of `Si`). `SL?`/`SS?` are hash-based: never modify an
+  element in place. Do not confuse with pairs: `Lsi` = list of `SI`, `LSi` = list of `Si`.
+- Sets and maps are sorted (`TreeSet`/`TreeMap`), except those on `Node` (`Sn`, `Mni`, `Mnn`), in insertion order.
 - Sibling classes share the same methods (g, first, last, mapped, filtered, foreach, subbed, join, copy, distinct,
   sortedUp/Down...; getOrZero/add/inc/max/min for numeric maps; getOrEmpty/getOrSetEmpty for multimaps).
   When adding a method to one class, add it to its siblings. Varargs adders are named `addAll`, never `add`.

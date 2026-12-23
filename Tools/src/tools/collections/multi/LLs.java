@@ -3,6 +3,8 @@ package tools.collections.multi;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 import tools.collections.string.Ls;
@@ -48,4 +50,20 @@ public class LLs extends ArrayList<Ls> {
 	public Ls last() {
 		return get(size() - 1);
 	}
+
+	public Ls g(int i) { return get(Math.floorMod(i, size())); }
+
+	public LLs mapped(Function<Ls, Ls> f) {
+		LLs l = new LLs();
+		for (Ls e: this) l.add(f.apply(e));
+		return l;
+	}
+
+	public void foreach(Consumer<Ls> c) {
+		for (Ls e: this) c.accept(e);
+	}
+
+	public LLs distinct() { return new LLs(new LinkedHashSet<>(this)); }
+
+	public LLs copy() { return deepCopy(); }
 }
