@@ -1,8 +1,11 @@
 package tools.reference;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Set;
@@ -17,9 +20,24 @@ public class DijkstraWGraph {
 
 	private record Entry(WNode node, int distance) {}
 
+	private final WGraph g;
+	private WNode start;
+	private final Map<WNode, WNode> previous = new HashMap<>(); // on the shortest path from start
+
+	public DijkstraWGraph(WGraph graph) {
+		g = graph;
+	}
+
+	// Distances only. Use an instance to get the paths.
 	public static Map<WNode, Integer> process(WGraph graph, WNode startNode) {
+		return new DijkstraWGraph(graph).calc(startNode);
+	}
+
+	public Map<WNode, Integer> calc(WNode startNode) {
+		start = startNode;
+		previous.clear();
 		Map<WNode, Integer> distances = new HashMap<>();
-		for (WNode node : graph.getNodes()) distances.put(node, Integer.MAX_VALUE);
+		for (WNode node : g.getNodes()) distances.put(node, Integer.MAX_VALUE);
 		distances.put(startNode, 0);
 
 		// Entries are immutable: a distance update adds a new entry, obsolete ones are skipped.
@@ -36,10 +54,21 @@ public class DijkstraWGraph {
 				int newDistance = entry.distance() + currentNode.weight;
 				if (newDistance < distances.getOrDefault(neighbor, Integer.MAX_VALUE)) {
 					distances.put(neighbor, newDistance);
+					previous.put(neighbor, currentNode);
 					queue.add(new Entry(neighbor, newDistance));
 				}
 			}
 		}
 		return distances;
+	}
+
+	// Shortest path of the last calc(startNode). This includes the start and the end. The order is start -> end.
+	// Returns null if end is unreachable.
+	public List<WNode> shortestPath(WNode end) {
+		if (end != start && !previous.containsKey(end)) return null;
+		List<WNode> path = new ArrayList<>();
+		for (WNode node = end; node != null; node = previous.get(node)) path.add(node);
+		Collections.reverse(path);
+		return path;
 	}
 }

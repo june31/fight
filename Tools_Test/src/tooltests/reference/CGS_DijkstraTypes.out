@@ -1,0 +1,5 @@
+DijkstraL: [0, 2147483647, 4294967294, 9223372036854775807, 9223372036854775807]
+paths: [0, 1, 2] [0] null
+paths from 2: [2, 1, 0] null
+DijkstraDouble: [0.0, 0.5, 0.75, Infinity, Infinity]
+random: differences=0

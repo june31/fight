@@ -25,7 +25,6 @@ public class VoronoiGraph {
 	public final Map<Node, Node> backTrack = new HashMap<>();
 	public final Map<Node, Integer> nodeOwners = new HashMap<>();
 	private final Map<Node, Integer> conflicts = new HashMap<>();
-	public Node start;
 
 	public int diffuse(List<Node> ps, boolean priority) { return diffuse(ps, () -> true, priority); }
 	public int diffuse(List<Node> ps, BooleanSupplier move, boolean priority) {
@@ -59,6 +58,7 @@ public class VoronoiGraph {
 						if (status != null && status >= -1 && (priority || !conflicts.containsKey(n2))) continue;
 						if (!move.getAsBoolean()) continue;
 						if (!priority && conflicts.containsKey(n2)) { 
+							if (conflicts.get(n2) == index) continue; // Reached twice by the same player: no conflict
 							nodeOwners.put(n2, -1);
 							backTrack.remove(n2);
 							nextNodes.get(conflicts.get(n2)).remove(n2);
@@ -89,9 +89,8 @@ public class VoronoiGraph {
 	
 	// This includes the start and the end. The order is start -> end.
 	public Ln shortestPath(Node n) {
-		if (n == start) return Ln.of(start);
 		Node p = backTrack.get(n);
-		if (p == null) return null;
+		if (p == null) return nodeOwners.getOrDefault(n, -1) >= 0 ? Ln.of(n) : null; // Start position, or not reached
 		Ln track = new Ln();
 		do {
 			track.add(p);

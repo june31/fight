@@ -20,7 +20,7 @@ public class Dist {
 	}
 	
 	public static double standard(Pos p1, Pos p2) {
-		return Math.sqrt((p2.l - p1.l) * (p2.l - p1.l) + (p2.c - p1.c) * (p2.c - p1.c));
+		return standard((double) p1.l, p1.c, p2.l, p2.c);
 	}
 
 	public static int manh(int l1, int c1, int l2, int c2) {
@@ -35,8 +35,8 @@ public class Dist {
 		return Math.max(Math.abs(l1 - l2), Math.abs(c1 - c2));
 	}
 	
-	public static int chebyshev(double l1, double c1, double l2, double c2) {
-		return (int) Math.max(Math.abs(l1 - l2), Math.abs(c1 - c2));
+	public static double chebyshev(double l1, double c1, double l2, double c2) {
+		return Math.max(Math.abs(l1 - l2), Math.abs(c1 - c2));
 	}
 	
 	public static int chebyshev(Pos p, Pos o) {

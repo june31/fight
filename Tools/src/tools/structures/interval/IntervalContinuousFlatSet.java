@@ -21,67 +21,51 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 	public IntervalContinuousFlatSet(Collection<DD> col) { addAll(col); }
 
 	public void add(double a, double b) { add(new DD(a, b)); }
+	// Returns true if the set has been changed.
 	public boolean add(DD toAdd) {
-		boolean result = false;
+		if (toAdd.a > toAdd.b || contains(toAdd)) return false;
 		
-		// First process the floor 
+		// First process the floor. If it is null or too low, create a new 'floor' that will grow to the right.
 		DD floor = floorStart(toAdd.a);
-		
-		// If floor is null or too low, create a new 'floor' that will grow to the right.
-		if (floor == null || floor.b < toAdd.a) {
-			floor = new DD(toAdd.a, toAdd.a);
-			result = super.add(floor); // true
-		}
-		
-		NavigableSet<DD> rest = tailSet(floor, false);
-		floor.b = Math.max(floor.b, toAdd.b);
-		
-		Iterator<DD> it = rest.iterator();
-		while (it.hasNext()) {
-			DD seg = it.next();
-			if (toAdd.b >= seg.a) {
-				it.remove();
-				floor.b = Math.max(floor.b, seg.b);
-				result |= floor.b != seg.b;
-			} else break;
-		}
-		return result;
-	}
-
-	public IntervalContinuousFlatSet addAndExtract(double a, double b) { return addAndExtract(new DD(a, b)); }
-	public IntervalContinuousFlatSet addAndExtract(DD toAdd) {
-		IntervalContinuousFlatSet extracted = new IntervalContinuousFlatSet();
-		
-		// First process the floor
-		DD floor = floorStart(toAdd.a);
-
-		// If floor is null or too low, create a new 'floor' that will grow to the right.
-		
 		if (floor == null || floor.b < toAdd.a) {
 			floor = new DD(toAdd.a, toAdd.a);
 			super.add(floor);
 		}
-		double f = floor.b;
 		
 		NavigableSet<DD> rest = tailSet(floor, false);
 		floor.b = Math.max(floor.b, toAdd.b);
-
+		
 		Iterator<DD> it = rest.iterator();
 		while (it.hasNext()) {
 			DD seg = it.next();
 			if (toAdd.b >= seg.a) {
 				it.remove();
 				floor.b = Math.max(floor.b, seg.b);
-				extracted.add(f, Math.min(floor.b, seg.a));
-				f = seg.b;
 			} else break;
 		}
-		if (f <= floor.b) extracted.add(f, floor.b);
+		return true;
+	}
+
+	// Same as add, but returns the parts that were not in the set
+	public IntervalContinuousFlatSet addAndExtract(double a, double b) { return addAndExtract(new DD(a, b)); }
+	public IntervalContinuousFlatSet addAndExtract(DD toAdd) {
+		IntervalContinuousFlatSet extracted = new IntervalContinuousFlatSet();
+		if (toAdd.a > toAdd.b || contains(toAdd)) return extracted;
+		DD floor = floorStart(toAdd.a);
+		double f = floor == null ? toAdd.a : Math.max(floor.b, toAdd.a); // Everything before f is processed
+		for (DD seg: tailSet(new DD(toAdd.a, Double.POSITIVE_INFINITY), false)) {
+			if (seg.a > toAdd.b) break;
+			if (f < seg.a) extracted.add(f, seg.a);
+			f = seg.b;
+		}
+		if (f < toAdd.b || toAdd.a == toAdd.b) extracted.add(f, toAdd.b);
+		add(toAdd);
 		return extracted;
 	}
 
 	public void remove(double a, double b) { remove(new DD(a, b)); }
 	public void remove(DD toRemove) {
+		if (toRemove.a > toRemove.b) return;
 		// First process the floor, then process the rest. 
 		DD floor = floorStart(toRemove.a);
 		NavigableSet<DD> rest;
@@ -113,6 +97,7 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 	// Same as remove, but returns IntervalContinuousFlatSet actually removed
 	public IntervalContinuousFlatSet removeAndExtract(DD toRemove) {
 		IntervalContinuousFlatSet extracted = new IntervalContinuousFlatSet();
+		if (toRemove.a > toRemove.b) return extracted;
 		// First process the floor, then process the rest. 
 		DD floor = floorStart(toRemove.a);
 		NavigableSet<DD> rest;
@@ -130,7 +115,7 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 			// Fill extracted
 			double low = Math.max(floor.a, toRemove.a);
 			double high = Math.min(floor.b, toRemove.b);
-			if (low <= high) extracted.add(low, high);
+			if (low < high || low == high && floor.a == floor.b) extracted.add(low, high);
 			
 			rest = tailSet(toRemove, false);
 		}
@@ -143,7 +128,7 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 			// Fill extracted
 			double low = Math.max(seg.a, toRemove.a);
 			double high = Math.min(seg.b, toRemove.b);
-			if (low <= high) extracted.add(low, high);
+			if (low < high || low == high && seg.a == seg.b) extracted.add(low, high);
 
 			if (seg.b <= toRemove.b) it.remove();
 			else if (seg.a <= toRemove.b) seg.a = toRemove.b;
@@ -220,37 +205,11 @@ public class IntervalContinuousFlatSet extends TreeSet<DD> {
 		return size;
 	}
 
-	public static void main(String[] args) {
-		IntervalContinuousFlatSet m;
+	public double min() {
+		return first().a;
+	}
 
-		System.out.println("Removal");
-		m = new IntervalContinuousFlatSet();
-		m.add(10, 40);
-		m.remove(20, 30);
-		System.out.println("Final: " + m);
-		System.out.println();
-		
-		System.out.println("Removal and extraction");
-		m = new IntervalContinuousFlatSet();
-		m.add(10, 40);
-		System.out.println("Initial: " + m);
-		System.out.println("Extracted: " + m.removeAndExtract(20, 30));
-		System.out.println("Final: " + m);
-		System.out.println();
-		
-		System.out.println("Addition");
-		m = new IntervalContinuousFlatSet();
-		m.add(10, 20);
-		m.add(11, 13);
-		System.out.println("Final: " + m);
-		System.out.println();
-		
-		System.out.println("Addition and extraction");
-		m = new IntervalContinuousFlatSet();
-		m.add(0, 10);
-		System.out.println("Initial: " + m);
-		System.out.println("Extracted: " + m.addAndExtract(4, 6));
-		System.out.println("Final: " + m);
-		System.out.println();
+	public double max() {
+		return last().b;
 	}
 }

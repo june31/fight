@@ -129,31 +129,32 @@ public class Lb extends ArrayList<Boolean> {
 		return xor;
 	}
 
+	public Lb subbed(int s) { return subbedFrom(s); }
 	public Lb subbedFrom(int start) {
-		while (start < 0) start += size();
+		while (start < 0 && !isEmpty()) start += size();
 		Lb sub = new Lb();
 		for (int i = start; i < size(); i++) sub.add(get(i));
 		return sub;
 	}
 
 	public Lb subbedTo(int end) {
-		while (end < 0) end += size();
+		while (end < 0 && !isEmpty()) end += size();
 		Lb sub = new Lb();
 		for (int i = 0; i < end; i++) sub.add(get(i));
 		return sub;
 	}
 
 	public Lb subbed(int start, int end) {
-		while (start < 0) start += size();
-		while (end < 0) end += size();
+		while (start < 0 && !isEmpty()) start += size();
+		while (end < 0 && !isEmpty()) end += size();
 		Lb sub = new Lb();
 		for (int i = start; i < end; i++) sub.add(get(i));
 		return sub;
 	}
 	
 	public Lb subbed(int start, int end, int step) {
-		while (start < 0) start += size();
-		while (end < 0) end += size();
+		while (start < 0 && !isEmpty()) start += size();
+		while (end < 0 && !isEmpty()) end += size();
 		Lb sub = new Lb();
 		if (step > 0) for (int i = start; i < end; i += step) sub.add(get(i));
 		else for (int i = end - 1; i >= start; i += step) sub.add(get(i));

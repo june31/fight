@@ -1,0 +1,4 @@
+distance: 6
+paths: [N0:1[1, 2], N2:5[0, 3], N3:100[1, 2]] [N0:1[1, 2]] null
+from 3: [N3:100[1, 2], N2:5[0, 3], N0:1[1, 2]] null
+random: differences=0

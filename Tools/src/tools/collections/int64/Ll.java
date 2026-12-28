@@ -24,7 +24,7 @@ public class Ll extends ArrayList<Long> {
 	public Ll(int[] t) { for (int i: t) add(i); }
 	public Ll(byte[] t) { for (int i: t) add(i); }
 	public Ll(char[] t) { for (int i: t) add(i); }
-	public Ll(String s) { for (String e: s.split("[^-\\d]+")) if (!e.isEmpty()) add(Long.parseLong(e)); }
+	public Ll(String s) { for (String e: s.split("[^-\\d]+")) if (!e.isEmpty()) try { add(Long.parseLong(e)); } catch (NumberFormatException ex) {} }
 	public Ll(int n, IntToLongFunction o) { for (int i = 0; i < n; i++) add(o.applyAsLong(i)); }
 	
 	public boolean add(long l) { return super.add(l); }
@@ -71,13 +71,14 @@ public class Ll extends ArrayList<Long> {
 		return l;
 	}
 
+	public Ll subbed(int s) { return subbedFrom(s); }
 	public Ll subbedFrom(int start) { return subbed(start, size(), 1); }
 	public Ll subbedTo(int end) { return subbed(0, end, 1); }
 	public Ll subbed(int s, int e) { return subbed(s, e, 1); }
 	public Ll subbed(int s, int e, int k) {
 		Ll l = new Ll();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
 		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
 		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
 		return l;

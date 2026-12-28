@@ -83,8 +83,8 @@ public class L extends ArrayList<Integer> {
 	public L subbed(int s, int e) { return subbed(s, e, 1); }
 	public L subbed(int s, int e, int k) {
 		L l = new L();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
 		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
 		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
 		return l;
@@ -179,7 +179,9 @@ public class L extends ArrayList<Integer> {
 	}
 	
 	public double mean() {
-		return (double) sum() / size();
+		long s = 0; // sum() may overflow
+		for (int i: this) s += i;
+		return (double) s / size();
 	}
 	
 	public double median() {
@@ -349,13 +351,13 @@ public class L extends ArrayList<Integer> {
 		return l;
 	}
 
-	public L filled(int n, int v) {
+	public static L filled(int n, int v) {
 		L l = new L();
 		for (int i = 0; i < n; i++) l.add(v);
 		return l;
 	}
 	
-	public L filled(int n, IntUnaryOperator f) {
+	public static L filled(int n, IntUnaryOperator f) {
 		L l = new L();
 		for (int i = 0; i < n; i++) l.add(f.applyAsInt(i));
 		return l;

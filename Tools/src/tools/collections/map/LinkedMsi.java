@@ -41,7 +41,8 @@ public class LinkedMsi extends LinkedHashMap<String, Integer> {
 	
 	public void dec(String s) {
 		Integer n = get(s);
-		if (n == 1) remove(s);
+		if (n == null) put(s, -1);
+		else if (n == 1) remove(s);
 		else put(s, n - 1);
 	}
 	

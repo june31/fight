@@ -2,7 +2,7 @@ package tooltests.bfs;
 
 import tools.bfs.BFS;
 import tools.bfs.BFS2D;
-import tools.bfs.BFS2DWExt;
+import tools.bfs.BFSW;
 import tools.bfs.BFS3D;
 import tools.bfs.BFSGraph;
 import tools.bfs.BFSMono;
@@ -15,7 +15,7 @@ import tools.structures.graph.node.WNode;
 import tools.tuple.Pos;
 
 // Regression test for the BFS fixes (batch 1 of the Tools bug hunt, December 2026).
-// Input: a map, used by BFS and BFS2DWExt.
+// Input: a map, used by BFS and BFSW.
 public class CGS_BFSFixes {
 	public static void main(String[] args) {
 		int[][] map = Scan.readMap(4);
@@ -29,14 +29,14 @@ public class CGS_BFSFixes {
 		// BFS2D.reach: end condition (was a move condition).
 		System.out.println("BFS2D reach: " + new BFS2D(new int[3][3]).reach(new Pos(0, 0), new Pos(2, 2)));
 
-		// BFS2DWExt: cost of the end cell in turn, found false when unreachable.
+		// BFSW: cost of the end cell in turn, found false when unreachable.
 		int[][] weights = { { 1, 5, 5, 5, 1 }, { 1, 1, 9, 1, 1 }, { 1, 1, 1, 1, 1 }, { 1, 1, 1, 1, 1 } };
-		BFS2DWExt w = new BFS2DWExt(map, weights).setEnd(2, 3);
+		BFSW w = new BFSW(map, weights).setEnd(2, 3);
 		w.diffuse(0, 0);
-		System.out.println("BFS2DWExt cost to (2,3): " + w.turn + ", found=" + w.found);
-		w = new BFS2DWExt(map, weights).setEnd(3, 4);
+		System.out.println("BFSW cost to (2,3): " + w.turn + ", found=" + w.found);
+		w = new BFSW(map, weights).setEnd(3, 4);
 		w.diffuse(0, 0);
-		System.out.println("BFS2DWExt to (3,4): found=" + w.found);
+		System.out.println("BFSW to (3,4): found=" + w.found);
 
 		// BFS3D: z dimension larger than x dimension.
 		BFS3D b3 = new BFS3D(new int[2][2][5]);

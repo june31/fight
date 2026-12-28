@@ -7,7 +7,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
@@ -98,8 +97,8 @@ public class Ln extends ArrayList<Node> {
 	public Ln subbed(int s, int e) { return subbed(s, e, 1); }
 	public Ln subbed(int s, int e, int k) {
 		Ln l = new Ln();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
 		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
 		else for (int i = e-1; i >= s; i += k) l.add(get(i));
 		return l;
@@ -180,7 +179,7 @@ public class Ln extends ArrayList<Node> {
 	}
 	
 	public Map<Node, Integer> countAll() {
-		Map<Node, Integer> m = new TreeMap<>();
+		Map<Node, Integer> m = new LinkedHashMap<>();
 		for (Node v: this) {
 			Integer i = m.get(v);
 			if (i == null) m.put(v, 1);

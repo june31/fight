@@ -63,7 +63,8 @@ public class Moi<T> extends TreeMap<T, Integer> {
 	
 	public void dec(T s) {
 		Integer n = get(s);
-		if (n == 1) remove(s);
+		if (n == null) put(s, -1);
+		else if (n == 1) remove(s);
 		else put(s, n - 1);
 	}
 	

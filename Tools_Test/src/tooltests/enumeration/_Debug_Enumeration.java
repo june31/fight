@@ -1,4 +1,4 @@
-package tools.enumeration;
+package tooltests.enumeration;
 
 import java.util.Arrays;
 
@@ -6,6 +6,7 @@ import tools.chrono.Chrono;
 import tools.enumeration.permutations.FastPermutations;
 import tools.enumeration.permutations.MixPermutations;
 
+// Speed comparison (no expected output: only compiled by the non-regression check).
 public class _Debug_Enumeration {
 	public static void main(String[] args) {
 		

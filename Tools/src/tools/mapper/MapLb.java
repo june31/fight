@@ -12,9 +12,14 @@ public class MapLb {
 		for (int i: l) lb.addAll(new Lb(i, numberOfBits));
 		return lb;
 	}
+	// Inverse of fromL
 	public static L toL(Lb lb, int numberOfBits) {
 		L l = new L();
-		for (boolean b: lb) l.add(b ? 1 : 0);
+		for (int s = 0; s < lb.size(); s += numberOfBits) {
+			int i = 0;
+			for (int j = s; j < Math.min(s + numberOfBits, lb.size()); j++) i = i << 1 | (lb.get(j) ? 1 : 0);
+			l.add(i);
+		}
 		return l;
 	}
 	public static L toL(List<Lb> lbs) {

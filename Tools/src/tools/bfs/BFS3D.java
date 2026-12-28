@@ -1,5 +1,6 @@
 package tools.bfs;
 
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -36,12 +37,13 @@ public class BFS3D {
 	
 	private final int[] t;
 	private final int yzNb;
-	private final int[] workXs;
-	private final int[] workYs;
-	private final int[] workZs;
+	private int[] workXs;
+	private int[] newXs;
+	private int[] workYs;
+	private int[] newYs;
+	private int[] workZs;
+	private int[] newZs;
 	private boolean clean = true; 
-	private int newStart;
-	private final int mid;
 	private int newN = 0;
 
 	// t is in int[x][y][z] format.
@@ -54,10 +56,13 @@ public class BFS3D {
 		yzNb = yNb * zNb;
 		t = new int[xNb * yNb * zNb];
 		for (int i = 0; i < xNb; i++) for (int j = 0; j < yNb; j++) for (int k = 0; k < zNb; k++) t[i * yzNb + j * zNb + k] = tab[i][j][k];
-		mid = Integer.highestOneBit((2 * xNb * xNb + 2 * yNb * yNb + 2 * zNb * zNb) - 1) * 2; // Ceiling power of 2 
-		workYs = new int[2 * mid];
-		workXs = new int[2 * mid];
-		workZs = new int[2 * mid];
+		int size = 16; // Doubled when needed
+		workYs = new int[size];
+		newYs = new int[size];
+		workXs = new int[size];
+		newXs = new int[size];
+		workZs = new int[size];
+		newZs = new int[size];
 	}
 
 	public int diffuse(Pos3 s, int wall) { return diffuse(s.x, s.y, s.z, () -> v2 != wall, () -> false, true); }
@@ -83,9 +88,7 @@ public class BFS3D {
 		workXs[0] = startX;
 		workYs[0] = startY;
 		workZs[0] = startZ;
-		int oldStart = 0;
 		newN = 0;
-		newStart = mid;
 		found = true;
 		scanned = 0;
 		x2 = startX;
@@ -99,9 +102,9 @@ public class BFS3D {
 		
 		Loop: while (true) {
 			for (int i = 0; i < oldN; i++) {
-				x1 = workXs[oldStart | i];
-				y1 = workYs[oldStart | i];
-				z1 = workZs[oldStart | i];
+				x1 = workXs[i];
+				y1 = workYs[i];
+				z1 = workZs[i];
 				v1 = t[x1 * yzNb + y1 * zNb + z1] & ~(RESERVED * 7);
 				x2 = x1 + 1;
 				y2 = y1;
@@ -125,8 +128,15 @@ public class BFS3D {
 				break;
 			}
 			
-			oldStart ^= mid;
-			newStart ^= mid;
+			int[] tmp = workXs;
+			workXs = newXs;
+			newXs = tmp;
+			tmp = workYs;
+			workYs = newYs;
+			newYs = tmp;
+			tmp = workZs;
+			workZs = newZs;
+			newZs = tmp;
 			oldN = newN;
 			newN = 0;
 			turn++;
@@ -142,9 +152,14 @@ public class BFS3D {
 		scanned++;
 		t[x2 * yzNb + y2 * zNb + z2] = v2 | info;
 		if (endCondition.getAsBoolean()) return true;
-		workXs[newStart | newN] = x2; 
-		workYs[newStart | newN] = y2;
-		workZs[newStart | newN] = z2;
+		if (newN == newXs.length) {
+			newXs = Arrays.copyOf(newXs, 2 * newN);
+			newYs = Arrays.copyOf(newYs, 2 * newN);
+			newZs = Arrays.copyOf(newZs, 2 * newN);
+		}
+		newXs[newN] = x2; 
+		newYs[newN] = y2;
+		newZs[newN] = z2;
 		newN++;
 		return false;
 	}

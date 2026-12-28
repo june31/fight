@@ -41,7 +41,7 @@ public class Ls extends ArrayList<String> {
 		Ls l = new Ls();
 		for (String s: this) {
 			String z = f.apply(s);
-			if (z != null) l.add(f.apply(s));
+			if (z != null) l.add(z);
 		}
 		return l;
 	}
@@ -54,13 +54,14 @@ public class Ls extends ArrayList<String> {
 		for (int i = 0; i < size(); i++) c.accept(i, get(i));
 	}
 	
+	public Ls subbed(int s) { return subbed(s, size(), 1); }
 	public Ls subbedFrom(int start) { return subbed(start, size(), 1); }
 	public Ls subbedTo(int end) { return subbed(0, end, 1); }
 	public Ls subbed(int s, int e) { return subbed(s, e, 1); }
 	public Ls subbed(int s, int e, int k) {
 		Ls l = new Ls();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
 		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
 		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
 		return l;
@@ -239,13 +240,13 @@ public class Ls extends ArrayList<String> {
 		return l;
 	}
 	
-	public Ls filled(int n, String v) {
+	public static Ls filled(int n, String v) {
 		Ls l = new Ls();
 		for (int i = 0; i < n; i++) l.add(v);
 		return l;
 	}
 	
-	public Ls filled(int n, IntFunction<String> f) {
+	public static Ls filled(int n, IntFunction<String> f) {
 		Ls l = new Ls();
 		for (int i = 0; i < n; i++) l.add(f.apply(i));
 		return l;

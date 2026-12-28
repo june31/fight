@@ -21,16 +21,15 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 	public IntervalDiscreteFlatSet(Collection<LL> col) { addAll(col); }
 
 	public void add(long a, long b) { add(new LL(a, b)); }
+	// Returns true if the set has been changed.
 	public boolean add(LL toAdd) {
-		boolean result = false;
+		if (toAdd.a > toAdd.b || contains(toAdd)) return false;
 		
-		// First process the floor 
+		// First process the floor. If it is null or too low, create a new 'floor' that will grow to the right.
 		LL floor = floorStart(toAdd.a);
-		
-		// If floor is null or too low, create a new 'floor' that will grow to the right.
-		if (floor == null || floor.b < toAdd.a - 1) {
+		if (floor == null || floor.b < toAdd.a && floor.b + 1 < toAdd.a) {
 			floor = new LL(toAdd.a, toAdd.a);
-			result = super.add(floor); // true
+			super.add(floor);
 		}
 		
 		NavigableSet<LL> rest = tailSet(floor, false);
@@ -39,49 +38,30 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 		Iterator<LL> it = rest.iterator();
 		while (it.hasNext()) {
 			LL seg = it.next();
-			if (toAdd.b + 1 >= seg.a) {
+			if (toAdd.b >= seg.a - 1) {
 				it.remove();
 				floor.b = Math.max(floor.b, seg.b);
-				result |= floor.b != seg.b;
 			} else break;
 		}
-		return result;
+		return true;
 	}
 
+	// Same as add, but returns the parts that were not in the set
 	public IntervalDiscreteFlatSet addAndExtract(long a, long b) { return addAndExtract(new LL(a, b)); }
 	public IntervalDiscreteFlatSet addAndExtract(LL toAdd) {
 		IntervalDiscreteFlatSet extracted = new IntervalDiscreteFlatSet();
-		
-		// First process the floor
-		LL floor = floorStart(toAdd.a);
-
-		// If floor is null or too low, create a new 'floor' that will grow to the right.
-		long f;
-		if (floor == null || floor.b < toAdd.a - 1) {
-			floor = new LL(toAdd.a, toAdd.a);
-			super.add(floor);
-			f = floor.b;
-		} else f = floor.b + 1;
-
-		NavigableSet<LL> rest = tailSet(floor, false);
-		floor.b = Math.max(floor.b, toAdd.b);
-
-		Iterator<LL> it = rest.iterator();
-		while (it.hasNext()) {
-			LL seg = it.next();
-			if (toAdd.b + 1 >= seg.a) {
-				it.remove();
-				floor.b = Math.max(floor.b, seg.b);
-				extracted.add(f, Math.min(floor.b, seg.a - 1));
-				f = seg.b + 1;
-			} else break;
+		if (toAdd.a <= toAdd.b) extracted.add(toAdd.a, toAdd.b);
+		for (LL seg: tailSet(floorStart(toAdd.a) == null ? toAdd : floorStart(toAdd.a), true)) {
+			if (seg.a > toAdd.b) break;
+			extracted.remove(seg);
 		}
-		if (f <= floor.b) extracted.add(f, floor.b);
+		add(toAdd);
 		return extracted;
 	}
 
 	public void remove(long a, long b) { remove(new LL(a, b)); }
 	public void remove(LL toRemove) {
+		if (toRemove.a > toRemove.b) return;
 		// First process the floor, then process the rest. 
 		LL floor = floorStart(toRemove.a);
 		NavigableSet<LL> rest;
@@ -113,6 +93,7 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 	// Same as remove, but returns IntervalDiscreteFlatSet actually removed
 	public IntervalDiscreteFlatSet removeAndExtract(LL toRemove) {
 		IntervalDiscreteFlatSet extracted = new IntervalDiscreteFlatSet();
+		if (toRemove.a > toRemove.b) return extracted;
 		// First process the floor, then process the rest. 
 		LL floor = floorStart(toRemove.a);
 		NavigableSet<LL> rest;
@@ -179,9 +160,9 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 	public boolean intersects(long l1, long l2) { return intersects(new LL(l1, l2)); }
 	public boolean intersects(LL r) {
 		LL floor = floorStart(r.a);
-		if (floor != null && floor.b + 1 > r.a) return true;
+		if (floor != null && floor.b >= r.a) return true;
 		LL ceil = ceiling(r);
-		if (ceil != null && ceil.a - 1 < r.b) return true;
+		if (ceil != null && ceil.a <= r.b) return true;
 		return false;
 	}
 
@@ -202,8 +183,8 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 
 	public static IntervalDiscreteFlatSet reverse(LL r) {
 		IntervalDiscreteFlatSet mr = new IntervalDiscreteFlatSet();
-		mr.add(Long.MIN_VALUE, r.a - 1);
-		mr.add(r.b + 1, Long.MAX_VALUE);
+		if (r.a > Long.MIN_VALUE) mr.add(Long.MIN_VALUE, r.a - 1);
+		if (r.b < Long.MAX_VALUE) mr.add(r.b + 1, Long.MAX_VALUE);
 		return mr;
 	}
 	
@@ -219,41 +200,12 @@ public class IntervalDiscreteFlatSet extends TreeSet<LL> {
 		for (LL r : this) size += r.b - r.a + 1;
 		return size;
 	}
+	
+	public long min() {
+		return first().a;
+	}
 
-	public static void main(String[] args) {
-		IntervalDiscreteFlatSet m;
-
-		System.out.println("Removal");
-		m = new IntervalDiscreteFlatSet();
-		m.add(20, 30);
-		m.remove(0, 0);
-		System.out.println("Final: " + m);
-		System.out.println();
-		
-		System.out.println("Removal and extraction");
-		m = new IntervalDiscreteFlatSet();
-		m.add(9, 12);
-		m.add(14, 17);
-		m.add(21, 22);
-		m.add(26, 35);
-		System.out.println("Initial: " + m);
-		System.out.println("Extracted: " + m.removeAndExtract(10, 30));
-		System.out.println("Final: " + m);
-		System.out.println();
-		
-		System.out.println("Addition");
-		m = new IntervalDiscreteFlatSet();
-		m.add(20, 30);
-		m.add(0, 10);
-		System.out.println("Final: " + m);
-		System.out.println();
-		
-		System.out.println("Addition and extraction");
-		m = new IntervalDiscreteFlatSet();
-		m.add(0, 10);
-		System.out.println("Initial: " + m);
-		System.out.println("Extracted: " + m.addAndExtract(4, 6));
-		System.out.println("Final: " + m);
-		System.out.println();
+	public long max() {
+		return last().b;
 	}
 }

@@ -1,7 +1,18 @@
 package tools.reference;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+// Dijkstra on an adjacency matrix with int weights.
+// graph[a][b] is the weight of the link a -> b (> 0), or 0 if there is no link. Fill [b][a] too if it is symmetric.
+// calc returns the distances from pos, Integer.MAX_VALUE for unreachable nodes.
 public class Dijkstra {
 	private final int n;
 	private final int[][] g;
+	private int start;
+	private int[] previous; // on the shortest path from start, -1 if none
 	
 	public Dijkstra(int[][] graph) {
 		g = graph;
@@ -12,6 +23,9 @@ public class Dijkstra {
 		int dist[] = new int[n];
 		for (int i = 0; i < n; i++) dist[i] = Integer.MAX_VALUE;
 		dist[pos] = 0;
+		start = pos;
+		previous = new int[n];
+		Arrays.fill(previous, -1);
 		boolean[] set = new boolean[n];
 		for (int i = 0; i < n - 1; i++) {
 			int min = Integer.MAX_VALUE;
@@ -25,9 +39,21 @@ public class Dijkstra {
 			if (u == -1) break; // Remaining nodes are unreachable
 			set[u] = true;
 			for (int v = 0; v < n; v++)
-				if (!set[v] && g[u][v] != 0 && dist[u] != Integer.MAX_VALUE && dist[u] + g[u][v] < dist[v])
+				if (!set[v] && g[u][v] != 0 && dist[u] != Integer.MAX_VALUE && dist[u] + g[u][v] < dist[v]) {
 					dist[v] = dist[u] + g[u][v];
+					previous[v] = u;
+				}
 		}
 		return dist;
+	}
+
+	// Shortest path of the last calc(pos). This includes the start and the end. The order is pos -> end.
+	// Returns null if end is unreachable.
+	public List<Integer> shortestPath(int end) {
+		if (end != start && previous[end] == -1) return null;
+		List<Integer> path = new ArrayList<>();
+		for (int i = end; i != -1; i = previous[i]) path.add(i);
+		Collections.reverse(path);
+		return path;
 	}
 }

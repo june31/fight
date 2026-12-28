@@ -1,0 +1,4 @@
+to (0,3): cost=5000000006, moves=7, found=true, path=[(0:0), (1:0), (1:1), (2:1), (2:2), (2:3), (1:3), (0:3)]
+to (3,4): found=false, path=null
+rule: cost=75000000000, moves=5
+random: differences=0, found=739

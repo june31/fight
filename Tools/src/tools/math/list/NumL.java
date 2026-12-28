@@ -56,11 +56,11 @@ public class NumL {
 
     public static L findFiboTo(int n) {
         L fibo = new L();
-        int a = 1;
-        int b = 1;
+        long a = 1; // long: the term after n may not fit in an int
+        long b = 1;
         while (a <= n) {
-        	fibo.add(a);
-        	int tmp = b;
+        	fibo.add((int) a);
+        	long tmp = b;
         	b = a + b;
         	a = tmp;
         }

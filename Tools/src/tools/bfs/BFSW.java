@@ -6,21 +6,23 @@ import java.util.PriorityQueue;
 import java.util.function.IntBinaryOperator;
 
 import tools.bfs.util.BFS2DBase;
+import tools.collections.pos.Lp;
 import tools.math.Num;
+import tools.tuple.Pos;
 
-public final class BFS2DWExt extends BFS2DBase<BFS2DWExt> {
+public final class BFSW extends BFS2DBase<BFSW> {
 
 	public int maxWeight;
 	public IntBinaryOperator wRule;
 
-	public BFS2DWExt(int[][] table, int[][] weights) {
+	public BFSW(int[][] table, int[][] weights) {
 		this(table, (l, c) -> weights[l][c], Num.max(weights).value);
 	}
-    public BFS2DWExt(int[][] table, int maxWeight) {
+    public BFSW(int[][] table, int maxWeight) {
     	// Bifunction needs to be set later.
     	this(table, null, maxWeight);
     }
-    public BFS2DWExt(int[][] table, IntBinaryOperator weightRule, int maxWeight) {
+    public BFSW(int[][] table, IntBinaryOperator weightRule, int maxWeight) {
     	super(table);
 		wRule = weightRule;
 		this.maxWeight = maxWeight;
@@ -29,7 +31,7 @@ public final class BFS2DWExt extends BFS2DBase<BFS2DWExt> {
 	// Entering a cell costs wRule(l, c) (shall be >= 0). The start cell costs nothing.
 	// sideEffect and endCondition are applied when a cell gets its final (minimal) cost, available in turn.
 	// found is false if the end condition is never met.
-	public BFS2DWExt diffuse(int startLine, int startCol) {
+	public BFSW diffuse(int startLine, int startCol) {
 		if (!clean) for (int i = 0; i < backtrack.length; i++) backtrack[i] = 0;
 		clean = false;
 		int[] best = new int[lineNb * colNb];
@@ -37,6 +39,7 @@ public final class BFS2DWExt extends BFS2DBase<BFS2DWExt> {
 		boolean[] settled = new boolean[lineNb * colNb];
 		PriorityQueue<int[]> todo = new PriorityQueue<>(Comparator.comparingInt((int[] e) -> e[0])); // cost, l, c, fromL, fromC
 
+		visited = new Lp();
 		turn = 0;
 		found = true;
 		scanned = 1;
@@ -55,6 +58,7 @@ public final class BFS2DWExt extends BFS2DBase<BFS2DWExt> {
 			int index = e[1] * colNb + e[2];
 			if (settled[index]) continue; // Obsolete entry
 			settled[index] = true;
+			visited.add(new Pos(e[1], e[2]));
 			if (e[3] >= 0) {
 				backtrack[index] = USED_BIT | e[3] | (((long) e[4]) << 32);
 				scanned++;
@@ -77,7 +81,7 @@ public final class BFS2DWExt extends BFS2DBase<BFS2DWExt> {
 				l2 = l1; // Set a second time for move.run
 				c2 = c1;
 				move.run();
-				if (l2 < 0 || l2 >= lineNb || c2 < 0 || c2 >= colNb) continue;
+				if (!wrap()) continue;
 				int index2 = l2 * colNb + c2;
 				if (settled[index2]) continue;
 				v2 = map[l2][c2];

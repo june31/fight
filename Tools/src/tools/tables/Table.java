@@ -3,6 +3,7 @@ package tools.tables;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -167,11 +168,10 @@ public class Table {
 	}
 
 	public static int[][] toMap(String[] table) {
-		int[][] t = new int[table.length][table[0].length()];
-		for (int i = 0; i < table.length; i++) {
-			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length; j++) t[i][j] = bytes[j];
-		}
+		int width = 0;
+		for (String s: table) width = Math.max(width, s.length());
+		int[][] t = new int[table.length][width];
+		for (int i = 0; i < table.length; i++) for (int j = 0; j < table[i].length(); j++) t[i][j] = table[i].charAt(j);
 		return t;
 	}
 
@@ -356,19 +356,21 @@ public class Table {
 	}
 
 	public static Pos[] findAndSort(int[][] map, IntPredicate p) {
-		Map<Integer, Pos> m = new TreeMap<>();
+		List<Pos> r = new ArrayList<>();
 		for (int l = 0; l < map.length; l++)
 			for (int c = 0; c < map[0].length; c++)
-				if (p.test(map[l][c])) m.put(map[l][c], new Pos(l, c));
-		return m.values().toArray(new Pos[0]);
+				if (p.test(map[l][c])) r.add(new Pos(l, c));
+		r.sort(Comparator.comparingInt(x -> map[x.l][x.c])); // Stable: in reading order for a same value
+		return r.toArray(new Pos[0]);
 	}
 
 	public static Pos[] findAndSort(int[][] map, TriIntPredicate p) {
-		Map<Integer, Pos> m = new TreeMap<>();
+		List<Pos> r = new ArrayList<>();
 		for (int l = 0; l < map.length; l++)
 			for (int c = 0; c < map[0].length; c++)
-				if (p.test(l, c, map[l][c])) m.put(map[l][c], new Pos(l, c));
-		return m.values().toArray(new Pos[0]);
+				if (p.test(l, c, map[l][c])) r.add(new Pos(l, c));
+		r.sort(Comparator.comparingInt(x -> map[x.l][x.c])); // Stable: in reading order for a same value
+		return r.toArray(new Pos[0]);
 	}
 
 	public static int find(int[] table, int x) {
@@ -575,7 +577,7 @@ public class Table {
 		if (table.length == 0) return table;
 		List<A> l = new ArrayList<>();
 		for (A x : table) if (f.test(x)) l.add(x);
-		A[] t = (A[]) (java.lang.reflect.Array.newInstance(table[0].getClass(), l.size()));
+		A[] t = (A[]) (java.lang.reflect.Array.newInstance(table.getClass().getComponentType(), l.size()));
 		for (int i = 0; i < t.length; i++) t[i] = l.get(i);
 		return t;
 	}
@@ -585,7 +587,7 @@ public class Table {
 		if (table.length == 0) return table;
 		List<A> l = new ArrayList<>();
 		for (int i = 0; i < table.length; i++) if (f.test(i)) l.add(table[i]);
-		A[] t = (A[]) (java.lang.reflect.Array.newInstance(table[0].getClass(), l.size()));
+		A[] t = (A[]) (java.lang.reflect.Array.newInstance(table.getClass().getComponentType(), l.size()));
 		for (int i = 0; i < t.length; i++) t[i] = l.get(i);
 		return t;
 	}
@@ -791,5 +793,27 @@ public class Table {
 		for (int l = 0; l < map.length; l++)
 			for (int c = 0; c < map[0].length; c++)
 				if (map[l][c] == a) map[l][c] = b;
+	}
+
+	public static int count(int[][] map, int i) {
+		int count = 0;
+		for (int l = 0; l < map.length; l++)
+			for (int c = 0; c < map[0].length; c++)
+				if (map[l][c] == i) count++;
+		return count;
+	}
+	
+	public static int count(int[][] map, IntPredicate f) {
+		int count = 0;
+		for (int l = 0; l < map.length; l++)
+			for (int c = 0; c < map[0].length; c++)
+				if (f.test(map[l][c])) count++;
+		return count;
+	}
+	
+	public static void apply(int[][] map, IntUnaryOperator f) {
+		for (int l = 0; l < map.length; l++)
+			for (int c = 0; c < map[0].length; c++)
+				map[l][c] = f.applyAsInt(map[l][c]);
 	}
 }

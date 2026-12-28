@@ -13,7 +13,7 @@ public class MixAnyNoOrder<A> implements Iterable<List<A>> {
 	public MixAnyNoOrder(List<A> list) {
 		l = list;
 		n = list.size();
-		max = 1 << n;
+		max = 1L << n;
 	}
 
 	@Override
@@ -23,7 +23,7 @@ public class MixAnyNoOrder<A> implements Iterable<List<A>> {
 			public boolean hasNext() { return id < max; }
 			public List<A> next() {
 				List<A> list = new ArrayList<>();
-				for (int i = 0; i < n; i++) if ((id & 1<<i) != 0) list.add(l.get(i));
+				for (int i = 0; i < n; i++) if ((id & 1L<<i) != 0) list.add(l.get(i));
 				id++;
 				return list;
 			}

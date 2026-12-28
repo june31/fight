@@ -16,14 +16,14 @@ public class SymmetricArrangements<A> implements Iterable<List<A>> {
 		for (A a: table) l.add(a);
 		n = table.length;
 		this.c = c;
-		max = n < c ? 0 : f(n) / ((c<2?1:2) * f(n-c));
+		max = arr(n, c) / (c<2?1:2);
 	}
 	
 	public SymmetricArrangements(List<A> list, int c) {
 		l = list;
 		n = list.size();
 		this.c = c;
-		max = n < c ? 0 : f(n) / ((c<2?1:2) * f(n-c));
+		max = arr(n, c) / (c<2?1:2);
 	}
 
 	@Override
@@ -36,19 +36,19 @@ public class SymmetricArrangements<A> implements Iterable<List<A>> {
 				List<A> list = new ArrayList<>(n);
 				do {
 					int lowest = n;
-					int used = 0;
+					long used = 0;
 					long z = id++;
 					for (int i = 0; i < c; i++) {
 						int u = n - i;
 						int p = (int) Math.floorMod(z, u);
 						int x = 0;
-						while ((used & 1<<x) != 0 || p != 0) {
-							while ((used & 1<<x) != 0) x++;
+						while ((used & 1L<<x) != 0 || p != 0) {
+							while ((used & 1L<<x) != 0) x++;
 							if (p != 0) { x++; p--; }
 						}
 						if (x < lowest && 2 * i < c-1) lowest = x;
 						if (x < lowest && 2 * i > c-1) { list.clear(); break; }
-						used |= 1<<x;
+						used |= 1L<<x;
 						list.add(l.get(x));
 						z /= u;
 					}
@@ -59,9 +59,10 @@ public class SymmetricArrangements<A> implements Iterable<List<A>> {
 		};
 	}
 
-	private static long f(int x) {
+	// n * (n-1) * ... (c factors). 0 if c > n
+	private static long arr(int n, int c) {
 		long m = 1;
-		for (int i = 2; i <= x; i++) m *= i;
+		for (int i = 0; i < c; i++) m *= n - i;
 		return m;
 	}
 }

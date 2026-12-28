@@ -26,7 +26,7 @@ public class Scan {
 				st = new StringTokenizer(s);
 			}
 			return st.nextToken();
-		} catch (IOException ex) { throw new Error("Scan reached EOF."); }
+		} catch (Exception ex) { throw new Error("Scan reached EOF."); }
 	}
 
 	public static String readLine() {
@@ -180,7 +180,7 @@ public class Scan {
 		List<Integer> l = new ArrayList<>();
 		try {
 			String s;
-			while (!(s = readLine()).isEmpty()) l.add(Integer.parseInt(s));
+			while (!(s = readLine()).isEmpty()) for (String x: s.strip().split("\\s+")) l.add(Integer.parseInt(x));
 		} catch (Throwable t) {}
 		return l.isEmpty() ? null : l.stream().mapToInt(i->i).toArray();
 	}
@@ -189,7 +189,7 @@ public class Scan {
 		List<Long> l = new ArrayList<>();
 		try {
 			String s;
-			while (!(s = readLine()).isEmpty()) l.add(Long.parseLong(s));
+			while (!(s = readLine()).isEmpty()) for (String x: s.strip().split("\\s+")) l.add(Long.parseLong(x));
 		} catch (Throwable t) {}
 		return l.isEmpty() ? null : l.stream().mapToLong(i->i).toArray();
 	}
@@ -218,12 +218,7 @@ public class Scan {
 	public static int[][] readMapRaw() {
 		String[] table = readRaw();
 		if (table == null) return null;
-		int[][] t = new int[table.length][table[0].length()];
-		for (int i = 0; i < table.length; i++) {
-			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length; j++) t[i][j] = bytes[j];
-		}
-		return t;
+		return toMap(table, 0);
 	}
 
 	// Map with one separator between cells, such as "# . #": cells are at even positions.
@@ -235,12 +230,7 @@ public class Scan {
 	
 	public static int[][] readMap(int l) {
 		String[] table = readLines(l);
-		int[][] t = new int[l][table[0].length()];
-		for (int i = 0; i < l; i++) {
-			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length; j++) t[i][j] = bytes[j];
-		}
-		return t;
+		return toMap(table, 0);
 	}
 
 	public static int[][] readMap() {
@@ -251,11 +241,23 @@ public class Scan {
 		return toSpacedMap(readLines(l));
 	}
 
+	// The width is the one of the longest line. Missing cells are 0.
+	private static int[][] toMap(String[] table, int shift) {
+		int[][] t = new int[table.length][width(table)];
+		for (int i = 0; i < table.length; i++) for (int j = 0; j < table[i].length(); j++) t[i][j] = table[i].charAt(j) - shift;
+		return t;
+	}
+
+	private static int width(String[] table) {
+		int width = 0;
+		for (String s: table) width = Math.max(width, s.length());
+		return width;
+	}
+
 	private static int[][] toSpacedMap(String[] table) {
-		int[][] t = new int[table.length][(table[0].length() + 1) / 2];
+		int[][] t = new int[table.length][(width(table) + 1) / 2];
 		for (int i = 0; i < table.length; i++) {
-			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length && j / 2 < t[i].length; j += 2) t[i][j / 2] = bytes[j];
+			for (int j = 0; j < table[i].length(); j += 2) t[i][j / 2] = table[i].charAt(j);
 		}
 		return t;
 	}
@@ -288,22 +290,13 @@ public class Scan {
 	
 	public static int[][] readMapIntRaw() {
 		String[] table = readRaw();
-		int[][] t = new int[table.length][table[0].length()];
-		for (int i = 0; i < table.length; i++) {
-			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length; j++) t[i][j] = bytes[j] - '0';
-		}
-		return t;
+		if (table == null) return null;
+		return toMap(table, '0');
 	}
 
 	public static int[][] readMapInt(int l) {
 		String[] table = readLines(l);
-		int[][] t = new int[l][table[0].length()];
-		for (int i = 0; i < l; i++) {
-			byte[] bytes = table[i].getBytes();
-			for (int j = 0; j < bytes.length; j++) t[i][j] = bytes[j] - '0';
-		}
-		return t;
+		return toMap(table, '0');
 	}
 
 	public static int[][] readMapInt() {

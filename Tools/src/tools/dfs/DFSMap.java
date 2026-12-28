@@ -108,9 +108,10 @@ public class DFSMap {
     }
 
     private int dfsRec(Pos pos, int currentScore, Set<Pos> visited, Lp path, boolean isFirst) {
-        l1 = pos.l;
-        c1 = pos.c;
-        v1 = map[l1][c1];
+        setCurrent(pos);
+        l2 = l1;
+        c2 = c1;
+        v2 = v1;
         if (visited.contains(pos)) return Integer.MIN_VALUE;
         visited.add(pos);
         scanned++;
@@ -130,6 +131,7 @@ public class DFSMap {
         }
         int best = Integer.MIN_VALUE;
         for (Pos next : neighbors(pos)) {
+            setCurrent(pos); // The recursive calls have changed it
             l2 = next.l;
             c2 = next.c;
             v2 = map[l2][c2];
@@ -139,6 +141,10 @@ public class DFSMap {
         }
         // Si c'est un cul-de-sac, on doit aussi vérifier le score
         if (best == Integer.MIN_VALUE) {
+            setCurrent(pos);
+            l2 = l1;
+            c2 = c1;
+            v2 = v1;
             int deadEndScore = setScoreFunction.applyAsInt(currentScore);
             if (deadEndScore > bestScore) {
                 bestScore = deadEndScore;
@@ -151,6 +157,12 @@ public class DFSMap {
         visited.remove(pos);
         path.remove(path.size() - 1);
         return best;
+    }
+
+    private void setCurrent(Pos pos) {
+        l1 = pos.l;
+        c1 = pos.c;
+        v1 = map[l1][c1];
     }
 
     private List<Pos> neighbors(Pos p) {

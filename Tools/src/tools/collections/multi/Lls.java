@@ -79,8 +79,8 @@ public class Lls extends ArrayList<LS> {
 	// Negative indexes count from the end. A negative step goes from e - 1 down to s.
 	public Lls subbed(int s, int e, int k) {
 		Lls l = new Lls();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
 		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
 		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
 		return l;

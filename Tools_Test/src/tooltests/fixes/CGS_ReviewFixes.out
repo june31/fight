@@ -1,0 +1,34 @@
+Map with a longer line: [[1, 2, 0, 0], [3, 4, 5, 6]]
+ScanMsi.readRaw: {blue=4, red fish=3}
+Scan reached EOF.
+subbed with a step: [(0:0), (0:2)]
+Lc min/max: bd
+mean: 2.147483647E9
+Ln.countAll: [2, 1]
+Moi.dec: {x=-1}
+MapLb: [5, 2, 7] [1]
+gcd: 2 powMod: 576460752303446630 0
+round: 3 3.14 floor: 3
+Cross product: 0
+Fibonacci: 1836311903
+Hex: -5 -255 S.s: -005 LL: [1,2]
+1 2
+3 4
+findAndSort: [(0:1), (1:0), (0:0), (1:1), (1:2)]
+retainFromValues: [a, 2]
+Counts: 600 0 780 0 780
+Nested loops on MixAny: 256
+add: truetruefalse [[5,9]]
+intersect: [[6,9]]
+addAndExtract: [[0,5], [10,9223372036854775807]] [[0,9223372036854775807]] true
+Continuous addAndExtract: [] [[10.0, 12.0]] 0.0 12.0
+Marienbad: {0=1, 2=1}
+DFSInts: 9 9
+DFSMap: 12 [(0:1), (0:0), (1:0)]
+Cyclic BFS: [(0:0), (0:3), (0:6), (0:2), (0:5)]
+Cyclic BFSW: [(0:0), (0:6), (0:5)] visited 7
+BFSW with BFS2DHelper: 4
+BFS2D with a large frontier: true
+Voronoi2D SEQUENTIAL: [0, 0, 0, 1, 1] [3, 2]
+Voronoi2D SYNC_BLOCK: [0, 0, -2, 1, 1] [2, 2]
+VoronoiGraph: 0 [4, 1] 1 3

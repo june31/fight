@@ -23,25 +23,25 @@ public class Num {
 	public static final double EPSILON = 0.00000001;
 	
 	public static int gcd(int a, int b) {
-		if (b == 0) return a;
+		if (b == 0) return Math.abs(a);
 		else return gcd(b, a % b);
 	}
 
 	public static int gcd(int... xs) {
 		if (xs.length == 0) return 1;
-		int res = xs[0];
+		int res = Math.abs(xs[0]);
 		for (int i = 1; i < xs.length; i++) res = gcd(res, xs[i]);
 		return res;
 	}
 
 	public static long gcd(long a, long b) {
-		if (b == 0) return a;
+		if (b == 0) return Math.abs(a);
 		else return gcd(b, a % b);
 	}
 
 	public static long gcd(long... xs) {
 		if (xs.length == 0) return 1;
-		long res = xs[0];
+		long res = Math.abs(xs[0]);
 		for (int i = 1; i < xs.length; i++) res = gcd(res, xs[i]);
 		return res;
 	}
@@ -103,6 +103,19 @@ public class Num {
 		return new IL(best, max);
 	}
 
+	public static long maxLongValue(long[][] t) {
+		long max = Long.MIN_VALUE;
+		for (int l = 0; l < t.length; l++) {
+			for (int c = 0; c < t[l].length; c++) {
+				long v = t[l][c];
+				if (max < v) {
+					max = v;
+				}
+			}
+		}
+		return max;
+	}
+	
 	public static ID maxDouble(int n, IntToDoubleFunction f) {
 		double max = Double.NEGATIVE_INFINITY;
 		int best = -1;
@@ -508,6 +521,25 @@ public class Num {
 		return sb + s;
 	}
 	
+	// Nouveau: Doit faire un exercice dessus
+	// Primality of big numbers (Miller-Rabin). Exact for all the long values, not only probable.
+	public static boolean isPrime(long n) {
+		if (n < 2) return false;
+		int[] bases = { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37 };
+		for (int p : bases) if (n % p == 0) return n == p;
+		int z = Long.numberOfTrailingZeros(n - 1);
+		for (int p : bases) {
+			long x = powMod(p, (n - 1) >> z, n);
+			boolean ok = x == 1 || x == n - 1;
+			for (int i = 1; i < z && !ok; i++) {
+				x = mulMod(x, x, n);
+				ok = x == n - 1;
+			}
+			if (!ok) return false;
+		}
+		return true;
+	}
+
 	public static boolean isPrime(int n) {
         if (n <= 1) return false;
         if (n <= 3) return true;
@@ -525,21 +557,27 @@ public class Num {
 	public static int log2(long l) { return 63 - Long.numberOfLeadingZeros(l); }
 	public static int log2Plus(int i) { int r = 31 - Integer.numberOfLeadingZeros(i); if (i == 1 << r) return r; else return r + 1; }
 	
+    // a * b % modulus without overflow, for a and b in [0, modulus[.
+    public static long mulMod(long a, long b, long modulus) {
+    	if (Math.multiplyHigh(a, b) == 0 && a * b >= 0) return a * b % modulus;
+    	return java.math.BigInteger.valueOf(a).multiply(java.math.BigInteger.valueOf(b)).mod(java.math.BigInteger.valueOf(modulus)).longValue();
+    }
+
     public static long powMod(long base, long exponent, long modulus) {
-        long result = 1;
-        base = base % modulus;
+        long result = 1 % modulus;
+        base = Math.floorMod(base, modulus);
         while (exponent > 0) {
             if ((exponent & 1) == 1) {
-                result = (result * base) % modulus;
+                result = mulMod(result, base, modulus);
             }
-            base = (base * base) % modulus;
+            base = mulMod(base, base, modulus);
             exponent >>= 1;
         }
         return result;
     }
     
     public static String round(double d, int minDecimals, int maxDecimals) {
-    	StringBuilder sb = new StringBuilder("0.");
+    	StringBuilder sb = new StringBuilder(minDecimals > 0 || maxDecimals > 0 ? "0." : "0");
     	for (int i = 0; i < minDecimals; i++) sb.append('0');
     	for (int i = minDecimals; i < maxDecimals; i++) sb.append('#');
     	DecimalFormat df = new DecimalFormat(sb.toString(), new DecimalFormatSymbols(Locale.US));
@@ -547,7 +585,7 @@ public class Num {
     }
     
     public static String floor(double d, int minDecimals, int maxDecimals) {
-    	StringBuilder sb = new StringBuilder("0.");
+    	StringBuilder sb = new StringBuilder(minDecimals > 0 || maxDecimals > 0 ? "0." : "0");
     	for (int i = 0; i < minDecimals; i++) sb.append('0');
     	for (int i = minDecimals; i < maxDecimals; i++) sb.append('#');
     	DecimalFormat df = new DecimalFormat(sb.toString(), new DecimalFormatSymbols(Locale.US));

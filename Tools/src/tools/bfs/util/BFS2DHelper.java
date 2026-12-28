@@ -3,12 +3,11 @@ package tools.bfs.util;
 import java.util.List;
 import java.util.function.Function;
 
-import tools.bfs.BFS;
 import tools.collections.object.Lo;
 
 public class BFS2DHelper {
 
-    public static Function<BFS2DBase<BFS>, List<Runnable>> dir8() {
+    public static <T> Function<BFS2DBase<T>, List<Runnable>> dir8() {
         return b -> List.of(
                 () -> { b.c2++; },
                 () -> { b.l2++; },
@@ -20,7 +19,7 @@ public class BFS2DHelper {
                 () -> { b.c2++; b.l2--; });
     }
     
-    public static Function<BFS2DBase<BFS>, List<Runnable>> cross() {
+    public static <T> Function<BFS2DBase<T>, List<Runnable>> cross() {
         return b -> List.of(
                 () -> { b.c2++; b.l2++; },
                 () -> { b.c2--; b.l2++; },
@@ -28,7 +27,7 @@ public class BFS2DHelper {
                 () -> { b.c2++; b.l2--; });
     }
     
-    public static Function<BFS2DBase<BFS>, List<Runnable>> knight() {
+    public static <T> Function<BFS2DBase<T>, List<Runnable>> knight() {
         return b -> List.of(
                 () -> { b.c2+=2; b.l2++; },
                 () -> { b.c2-=2; b.l2++; },
@@ -50,7 +49,7 @@ public class BFS2DHelper {
     //   | M | N | O | P | Line 3
     //    \ / \ / \ / \ /
     //
-    public static Function<BFS2DBase<BFS>, List<Runnable>> hexa() {
+    public static <T> Function<BFS2DBase<T>, List<Runnable>> hexa() {
         return b -> List.of(
                 () -> { b.c2++; },
                 () -> { b.l2++; },
@@ -60,7 +59,7 @@ public class BFS2DHelper {
                 () -> { b.l2++; b.c2+=(b.l2 % 2 == 0 ? 1 : -1); });
     }
     
-    public static Function<BFS2DBase<BFS>, List<Runnable>> anyToWall(int wall) {
+    public static <T> Function<BFS2DBase<T>, List<Runnable>> anyToWall(int wall) {
     	return b -> {
 			var r = new Lo<Runnable>();
 			int c = b.c2;
@@ -87,7 +86,7 @@ public class BFS2DHelper {
 		};
     }
     
-    public static Function<BFS2DBase<BFS>, List<Runnable>> slideToWall(int wall) {
+    public static <T> Function<BFS2DBase<T>, List<Runnable>> slideToWall(int wall) {
     	return b -> {
 			var r = new Lo<Runnable>();
 			int c = b.c2;

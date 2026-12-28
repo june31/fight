@@ -19,14 +19,17 @@ public class BoolCombinations implements Iterable<List<Boolean>> {
 	@Override
 	public Iterator<List<Boolean>> iterator() {
 		return new Iterator<List<Boolean>>() {
-			private long id = 0;
+			private long id = (1L<<c) - 1;
 			private long provided = 0;
 			public boolean hasNext() { return provided < max; }
 			public List<Boolean> next() {
-				while (Long.bitCount(id) != c) id++;
 				List<Boolean> list = new ArrayList<>(n);
-				for (int i = 0; i < n; i++) list.add((id & 1<<i) == 0);
-				id++;
+				for (int i = 0; i < n; i++) list.add((id & 1L<<i) == 0);
+				if (id != 0) { // Next number with the same number of bits
+					long low = id & -id;
+					long high = id + low;
+					id = ((high ^ id) >>> 2) / low | high;
+				}
 				provided++;
 				return list;
 			}
@@ -38,10 +41,4 @@ public class BoolCombinations implements Iterable<List<Boolean>> {
 		for (int i = 0; i < p; i++) m = m * (n-i) / (i + 1);
 		return m;
 	}
-	
-	public static void main(String[] args) {
-        for (var l: new BoolCombinations(5, 2)) {
-            System.out.println(l);
-        }
-    }
 }

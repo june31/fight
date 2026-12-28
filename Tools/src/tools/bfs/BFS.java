@@ -11,10 +11,11 @@ public final class BFS extends BFS2DBase<BFS> {
 
 	public BFS(int[][] table) {
 		super(table);
+		firstEffect = true;
 	}
 
 	public BFS(int[][] table, boolean testStart) {
-		super(table);
+		this(table);
 		this.testStart = testStart; 
 	}
 
@@ -38,10 +39,9 @@ public final class BFS extends BFS2DBase<BFS> {
 		c2 = startCol;
 		v2 = map[l2][c2];
 		backtrack[startLine * colNb + startCol] = -1;
-		if (firstEffect) sideEffect.accept(this);
 		if (endCondition.test(this)) return this;
 		if (testStart && !moveCondition.test(this)) { found = false; return this; }
-		if (testStart) sideEffect.accept(this);
+		if (testStart && firstEffect) sideEffect.accept(this);
 		scanned = 1;
 		turn = 1;
 		visited.add(new Pos(l2, c2));
@@ -57,10 +57,7 @@ public final class BFS extends BFS2DBase<BFS> {
 					l2 = l1; // Set a second time for move.run
 					c2 = c1;
 					move.run();
-					if (l2 < 0) if (vCycle) l2 = lineNb - 1; else continue;
-					if (l2 >= lineNb) if (vCycle) l2 = 0; else continue;
-					if (c2 < 0) if (hCycle) c2 = colNb - 1; else continue;
-					if (c2 >= colNb) if (hCycle) c2 = 0; else continue;
+					if (!wrap()) continue;
 					long back = backtrack[l2 * colNb + c2];
 					if (back != 0) continue;
 					v2 = map[l2][c2];

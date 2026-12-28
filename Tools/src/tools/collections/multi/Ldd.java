@@ -52,10 +52,10 @@ public class Ldd extends ArrayList<DD> {
 	public Ldd subbed(int s, int e) { return subbed(s, e, 1); }
 	public Ldd subbed(int s, int e, int k) {
 		Ldd l = new Ldd();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
-		if (k > 0) for (int i = s; i < e; i++) l.add(get(i));
-		else for (int i = e-1; i >= s; i++) l.add(get(i));
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
+		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
+		else for (int i = e-1; i >= s; i += k) l.add(get(i));
 		return l;
 	}
 

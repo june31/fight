@@ -65,10 +65,4 @@ public class Combinations<A> implements Iterable<List<A>> {
 		for (int i = 0; i < p; i++) m = m * (n-i) / (i + 1);
 		return m;
 	}
-	
-	public static void main(String[] args) {
-		var ls = new Combinations<>(new Integer[] { 0, 1, 2, 3, 4 }, 0);
-		for (var l : ls)
-			System.out.println(l);
-	}
 }

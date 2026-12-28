@@ -46,6 +46,6 @@ public class Pos implements Comparable<Pos> {
 	
 	@Override
 	public int compareTo(Pos o) {
-		return l == o.l ? c - o.c : l - o.l;
+		return l == o.l ? Integer.compare(c, o.c) : Integer.compare(l, o.l);
 	}
 }

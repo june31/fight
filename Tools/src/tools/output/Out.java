@@ -27,11 +27,11 @@ public class Out {
 	public static void println() { flush(); stream.println(); }
 	public static void space() { if (!first) sb.append(space); first = false; }
 	public static void space(Object o) { if (!first) sb.append(space); sb.append(o); first = false; }
-	public static void spaceln(Object o) { if (!first) sb.append(space); sb.append(o + "\n"); first = false; }
+	public static void spaceln(Object o) { if (!first) sb.append(space); sb.append(o + "\n"); first = true; }
 	public static void setSeparator(String s) { space = s; }
 	public static void buf(Object o) { sb.append(o); }
 	public static void bufC(int c) { sb.append((char) c); }
-	public static void bufln(Object o) { sb.append(o + "\n"); }
+	public static void bufln(Object o) { sb.append(o + "\n"); first = true; }
 	public static void bufln() { sb.append('\n'); first = true; }
 	public static void flush() { stream.print(sb); clear(); }
 	public static void flushln() { bufln(); stream.print(sb); clear(); }

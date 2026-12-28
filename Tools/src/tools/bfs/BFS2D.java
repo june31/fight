@@ -1,5 +1,6 @@
 package tools.bfs;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntConsumer;
@@ -40,11 +41,11 @@ public final class BFS2D {
 	public final int colNb;
 
 	private final int[] t;
-	private final int[] workLines;
-	private final int[] workCols;
+	private int[] workLines;
+	private int[] newLines;
+	private int[] workCols;
+	private int[] newCols;
 	private boolean clean = true; 
-	private int newStart;
-	private int mid;
 	private int newN = 0;
 
 	// t is in int[line][col] format.
@@ -55,9 +56,11 @@ public final class BFS2D {
 		colNb = tab[0].length;
 		t = new int[lineNb * colNb];
 		for (int i = 0; i < lineNb; i++) for (int j = 0; j < colNb; j++) t[i * colNb + j] = tab[i][j];
-		mid = Integer.highestOneBit((2 * lineNb + 2 * colNb) - 1) * 2; // Ceiling power of 2 
-		workCols = new int[2 * mid];
-		workLines = new int[2 * mid];
+		int size = 16; // Doubled when needed
+		workCols = new int[size];
+		newCols = new int[size];
+		workLines = new int[size];
+		newLines = new int[size];
 	}
 
 	public Lp reach(Pos s, Pos e) { endCondition = () -> l2 == e.l && c2 == e.c; diffuse(s.l, s.c); return shortestPath(e); }
@@ -73,9 +76,7 @@ public final class BFS2D {
 		int oldN = 1;
 		workLines[0] = startLine;
 		workCols[0] = startCol;
-		int oldStart = 0;
 		newN = 0;
-		newStart = mid;
 		found = true;
 		scanned = 0;
 		l2 = startLine;
@@ -89,8 +90,8 @@ public final class BFS2D {
 		
 		Loop: while (true) {
 			for (int i = 0; i < oldN; i++) {
-				l1 = workLines[oldStart | i];
-				c1 = workCols[oldStart | i];
+				l1 = workLines[i];
+				c1 = workCols[i];
 				v1 = t[l1 * colNb + c1] & ~(7<<28);
 				l2 = l1;
 				c2 = c1 + 1;
@@ -108,8 +109,12 @@ public final class BFS2D {
 				break;
 			}
 
-			oldStart ^= mid;
-			newStart ^= mid;
+			int[] tmp = workLines;
+			workLines = newLines;
+			newLines = tmp;
+			tmp = workCols;
+			workCols = newCols;
+			newCols = tmp;
 			oldN = newN;
 			newN = 0;
 			turn++;
@@ -206,8 +211,12 @@ public final class BFS2D {
 		t[l2 * colNb + c2] = v2 | info;
 		sideEffect.run();
 		if (endCondition.getAsBoolean()) return true;
-		workLines[newStart | newN] = l2;
-		workCols[newStart | newN] = c2;
+		if (newN == newLines.length) {
+			newLines = Arrays.copyOf(newLines, 2 * newN);
+			newCols = Arrays.copyOf(newCols, 2 * newN);
+		}
+		newLines[newN] = l2;
+		newCols[newN] = c2;
 		newN++;
 		return false;
 	}

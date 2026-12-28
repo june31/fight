@@ -23,6 +23,7 @@ public final class BFSBoard {
 		List<Board> next = new ArrayList<>();
 		current.add(b2);
 		found = true;
+		scanned = 0;
 		while (true) {
 			for (Board b : current) {
 				b1 = b.parent;

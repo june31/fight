@@ -14,7 +14,7 @@ public class Marienbad {
 			xor ^= x;
 			if (x > 1) multi++;
 		}
-		if (multi == 0 && xor == 0) for (int a = 0; a < n; a++) map.put(a, 1);
+		if (multi == 0 && xor == 0) for (int a = 0; a < n; a++) { if (heaps.get(a) > 0) map.put(a, 1); }
 		else if (multi == 1) {
 			for (int a = 0; a < n; a++) {
 				int x = heaps.get(a);

@@ -109,6 +109,13 @@ public abstract class BFS2DBase<T> {
 		return (T) this;
 	}
 	
+	// To be called after a move. Returns false if (l2, c2) is outside the map.
+	protected boolean wrap() {
+		if (vCycle) l2 = Math.floorMod(l2, lineNb);
+		if (hCycle) c2 = Math.floorMod(c2, colNb);
+		return l2 >= 0 && l2 < lineNb && c2 >= 0 && c2 < colNb;
+	}
+
 	public T setWall(int c) {
 		moveCondition = _ -> v2 != c;
 		return (T) this;

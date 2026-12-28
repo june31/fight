@@ -37,7 +37,12 @@ public class DFSInts<B extends DepthBoard<B>> {
 			board.depth = depth - 1;
 			int result = board.process(i);
 			if (result >= 0) {
-				if (best < result) { best = result; bestBoard = board; }
+				if (best < result) {
+					best = result;
+					if (bestBoard == null) bestBoard = boardSupplier.get();
+					board.copyTo(bestBoard); // board will be reused
+					bestBoard.depth = board.depth;
+				}
 				B res = process(depth + 1);
 				if (res != null)
 					return res;

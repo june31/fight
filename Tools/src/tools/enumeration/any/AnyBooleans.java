@@ -11,7 +11,7 @@ public class AnyBooleans implements Iterable<boolean[]> {
 	public AnyBooleans(int size) {
 		t = new boolean[size];
 		n = t.length;
-		max = 1 << n;
+		max = 1L << n;
 	}
 
 	@Override

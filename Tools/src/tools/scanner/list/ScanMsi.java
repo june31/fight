@@ -2,7 +2,6 @@ package tools.scanner.list;
 
 import tools.collections.map.Msi;
 import tools.scanner.Scan;
-import tools.strings.S;
 
 public class ScanMsi {
 	public static Msi read() { return read(Scan.readInt()); }
@@ -28,7 +27,7 @@ public class ScanMsi {
 		Msi m = new Msi();
 		try {
 			String[] vals;
-			while ((vals = S.splitLast(Scan.readLine().strip(), "\\s+")).length != 0) {
+			while ((vals = Scan.readLine().strip().split("\\s+(?=\\S+$)")).length != 0) {
 				m.put(vals[0], Integer.parseInt(vals[1]));
 			}
 		} catch (Throwable t) {}

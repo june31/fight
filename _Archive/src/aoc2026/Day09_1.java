@@ -71,5 +71,6 @@ public class Day09_1 {
 			}
 		}
 		S.o(time);
+		S.o(Table.count(map, '.'));
 	}
 }

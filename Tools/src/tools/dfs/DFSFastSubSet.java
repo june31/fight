@@ -37,6 +37,7 @@ public class DFSFastSubSet<A, B extends Copyable<B>> {
 			}
 		}
 		initialState.copyTo(states[0]);
+		if (n == 0) mask = 0;
 	}
 
 	public List<A> findNext(ToDoubleBiFunction<B, A> f) {

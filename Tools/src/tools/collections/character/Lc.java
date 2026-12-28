@@ -36,8 +36,8 @@ public class Lc extends ArrayList<Character> {
 	public Lc subbed(int s, int e) { return subbed(s, e, 1); }
 	public Lc subbed(int s, int e, int k) {
 		Lc l = new Lc();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
 		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
 		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
 		return l;
@@ -100,13 +100,13 @@ public class Lc extends ArrayList<Character> {
 	}
 	
 	public char min() {
-		char min = 0;
+		char min = Character.MAX_VALUE;
 		for (int i = 0; i < size(); i++) if (get(i) < min) min = get(i);
 		return min;
 	}
 	
 	public char max() {
-		char max = 0xffff;
+		char max = 0;
 		for (int i = 0; i < size(); i++) if (get(i) > max) max = get(i);
 		return max;
 	}
@@ -181,7 +181,7 @@ public class Lc extends ArrayList<Character> {
 		return l;
 	}
 
-	public Lc filled(int n, char v) {
+	public static Lc filled(int n, char v) {
 		Lc l = new Lc();
 		for (int i = 0; i < n; i++) l.add(v);
 		return l;

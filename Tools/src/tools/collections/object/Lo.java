@@ -38,13 +38,14 @@ public class Lo<T> extends ArrayList<T> {
 	// Negative indexes count from the end. A negative step goes from e - 1 down to s.
 	public Lo<T> subbed(int s, int e, int k) {
 		Lo<T> l = new Lo<>();
-		while (s < 0) s += size();
-		while (e < 0) e += size();
+		while (s < 0 && !isEmpty()) s += size();
+		while (e < 0 && !isEmpty()) e += size();
 		if (k > 0) for (int i = s; i < e; i += k) l.add(get(i));
 		else for (int i = e - 1; i >= s; i += k) l.add(get(i));
 		return l;
 	}
 
+	public Lo<T> subbed(int s) { return subbedFrom(s); }
 	public Lo<T> subbedFrom(int s) { return subbed(s, size(), 1); }
 
 	public Lo<T> subbedTo(int e) { return subbed(0, e, 1); }
@@ -52,9 +53,11 @@ public class Lo<T> extends ArrayList<T> {
 	public String join() { return join(" "); }
 	public String join(String sep) {
 		StringBuilder sb = new StringBuilder();
+		boolean w = false;
 		for (T e: this) {
-			if (sb.length() > 0) sb.append(sep);
+			if (w) sb.append(sep);
 			sb.append(e);
+			w = true;
 		}
 		return sb.toString();
 	}

@@ -20,7 +20,7 @@ public final class Voronoi2D {
 	public final int VAL_BITS = 0x00FFFFFF;
 
 	public final int[][] tab;
-	public final int[][] ownerTable; // -1 if no owner
+	public final int[][] ownerTable; // -1 if no owner, -2 if conflict
 	public int[] areas; // includes start positions
 	public int l1;
 	public int c1;
@@ -93,6 +93,7 @@ public final class Voronoi2D {
 			if (endCondition.getAsBoolean()) return 0;
 			t[l2 * colNb + c2] |= USED_BIT;
 			areas[i] = 1;
+			ownerTable[l2][c2] = i;
 		}
 		turn = 0;
 
@@ -153,6 +154,7 @@ public final class Voronoi2D {
 						t[pos] |= USED_BIT;
 					}
 				}
+				else for (int i = 0; i < nl.size(); i++) ownerTable[nl.get(i)][nc.get(i)] = index;
 				areas[index] += nl.size();
 				
 				for (int i = 0; i < nl.size(); i++) {
@@ -177,9 +179,10 @@ public final class Voronoi2D {
 
 	private boolean check(List<Integer> nl, List<Integer> nc, int info) {
 		if (l2 < 0 || l2 >= lineNb || c2 < 0 || c2 >= colNb) return false;
-		v2 = t[l2 * colNb + c2];
-		if ((v2 & (USED_BIT | CURRENT_PLAYER_BIT)) != 0 || !moveCondition.getAsBoolean()) return false;
-		if ((v2 & TENTATIVE_BIT) != 0) {
+		int raw = t[l2 * colNb + c2];
+		v2 = raw & VAL_BITS;
+		if ((raw & (USED_BIT | CURRENT_PLAYER_BIT)) != 0 || !moveCondition.getAsBoolean()) return false;
+		if ((raw & TENTATIVE_BIT) != 0) {
 			t[l2 * colNb + c2] |= REMOVE_BIT;
 			contactSideEffect.run();
 			if (mode == VorMode.SYNC_FLUID) {
@@ -190,7 +193,7 @@ public final class Voronoi2D {
 			return false;
 		}
 		if (endCondition.getAsBoolean()) return true;
-		t[l2 * colNb + c2] = v2 | info;
+		t[l2 * colNb + c2] = raw | info;
 		nl.add(l2);
 		nc.add(c2);
 		return false;

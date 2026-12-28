@@ -255,8 +255,8 @@ public class S {
     }
 
 	public static String substring(String s, int begin, int end) {
-		while (begin < 0) begin += s.length();
-		while (end < 0) end += s.length();
+		while (begin < 0 && !s.isEmpty()) begin += s.length();
+		while (end < 0 && !s.isEmpty()) end += s.length();
 		return s.substring(begin, end);
 	}
 
@@ -267,8 +267,9 @@ public class S {
 	}
 
 	public static String s(int nb, int charNb) {
-		String s = "" + nb;
-		while (s.length() < charNb) s = "0" + s;
-		return s;
+		String sign = nb < 0 ? "-" : "";
+		String s = "" + Math.abs((long) nb);
+		while (sign.length() + s.length() < charNb) s = "0" + s;
+		return sign + s;
 	}
 }

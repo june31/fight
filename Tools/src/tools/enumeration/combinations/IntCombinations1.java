@@ -13,29 +13,32 @@ public class IntCombinations1 implements Iterable<L> {
 	public IntCombinations1(int n, int c) {
 		this.n = n;
 		this.c = c;
-		max = f(n)/(f(c)*f(n-c));
+		max = cnp(n, c);
 	}
 
 	@Override
 	public Iterator<L> iterator() {
 		return new Iterator<L>() {
-			private long id = 0;
+			private long id = (1L<<c) - 1;
 			private long provided = 0;
 			public boolean hasNext() { return provided < max; }
 			public L next() {
-				while (Long.bitCount(id) != c) id++;
 				L l = new L();
-				for (int i = 0; i < n; i++) if ((id & 1<<i) != 0) l.add(i + 1);
-				id++;
+				for (int i = 0; i < n; i++) if ((id & 1L<<i) != 0) l.add(i + 1);
+				if (id != 0) { // Next number with the same number of bits
+					long low = id & -id;
+					long high = id + low;
+					id = ((high ^ id) >>> 2) / low | high;
+				}
 				provided++;
 				return l;
 			}
 		};
 	}
 
-	private static long f(int x) {
+	private static long cnp(int n, int p) {
 		long m = 1;
-		for (int i = 2; i <= x; i++) m *= i;
+		for (int i = 0; i < p; i++) m = m * (n-i) / (i + 1);
 		return m;
 	}
 }

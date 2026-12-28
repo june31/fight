@@ -26,6 +26,7 @@ public class DFSPermutation<A, B extends Copyable<B>> {
 	@SuppressWarnings("unchecked")
 	public DFSPermutation(A[] objects, B initialState, boolean bestEffort) {
 		n = objects.length;
+		if (n > 64) throw new IllegalArgumentException("DFSPermutation cannot be used for more than 64 objects.");
 		t = objects;
 		this.bestEffort = bestEffort;
 		states = (B[]) (java.lang.reflect.Array.newInstance(initialState.getClass(), n + 1));
@@ -63,6 +64,7 @@ public class DFSPermutation<A, B extends Copyable<B>> {
 			} else validNodes++;
 			visited++;
 			if (n == 1) {
+				depth = -1; // Nothing left for the next call
 				if (r == Integer.MAX_VALUE) return best;
 				return null;
 			}

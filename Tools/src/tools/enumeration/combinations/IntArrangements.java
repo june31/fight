@@ -15,14 +15,14 @@ public class IntArrangements implements Iterable<L> {
 		tab = table;
 		n = table.length;
 		this.c = c;
-		max = f(n) / f(n-c);
+		max = arr(n, c);
 	}
 	
 	public IntArrangements(L t, int c) {
 		tab = t.array();
 		n = t.size();
 		this.c = c;
-		max = f(n) / f(n-c);
+		max = arr(n, c);
 	}
 
 	@Override
@@ -32,17 +32,17 @@ public class IntArrangements implements Iterable<L> {
 			public boolean hasNext() { return provided < max; }
 			public L next() {
 				L l = new L();
-				int used = 0;
+				long used = 0;
 				long z = provided++;
 				for (int i = 0; i < c; i++) {
 					int u = n - i;
 					int p = (int) Math.floorMod(z, u);
 					int x = 0;
-					while ((used & 1<<x) != 0 || p != 0) {
-						while ((used & 1<<x) != 0) x++;
+					while ((used & 1L<<x) != 0 || p != 0) {
+						while ((used & 1L<<x) != 0) x++;
 						if (p != 0) { x++; p--; }
 					}
-					used |= 1<<x;
+					used |= 1L<<x;
 					l.add(tab[x]);
 					z /= u;
 				}
@@ -51,9 +51,10 @@ public class IntArrangements implements Iterable<L> {
 		};
 	}
 
-	private static long f(int x) {
+	// n * (n-1) * ... (c factors). 0 if c > n
+	private static long arr(int n, int c) {
 		long m = 1;
-		for (int i = 2; i <= x; i++) m *= i;
+		for (int i = 0; i < c; i++) m *= n - i;
 		return m;
 	}
 }

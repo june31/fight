@@ -20,7 +20,7 @@ public class SegmentTree<A> {
 		if (n == 0) return;
 		int log = log2(n) + 1;
 		A[] subTab = (A[]) Array.newInstance(clazz, 0);
-		tab = (A[][]) Array.newInstance(subTab.getClass(), n * log);
+		tab = (A[][]) Array.newInstance(subTab.getClass(), log);
 		tab[0] = vals;
 		int size = n / 2;
 		for (int i = 1; i < log; i++) {
