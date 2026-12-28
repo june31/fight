@@ -28,7 +28,7 @@ public class CGS_AlgoFixes {
 		System.out.println("Search.min=" + Search.min(x -> (x - 10) * (x - 10)) + " maxLong=" + Search.maxLong(x -> -(x - 10) * (x - 10))
 				+ " minTrueLong=" + Search.minTrueLong(x -> x >= 5_000_000_000L));
 		System.out.println("Search.maxTrue=" + Search.maxTrue(x -> x <= 2_000_000_000) + "/" + Search.maxTrue(x -> x <= -2_000_000_000)
-				+ " minTrue=" + Search.minTrue(x -> false) + "/" + Search.minTrue(x -> true) + " minTrueLong=" + Search.minTrueLong(x -> false)
+				+ " minTrue=" + Search.minTrue(_ -> false) + "/" + Search.minTrue(_ -> true) + " minTrueLong=" + Search.minTrueLong(_ -> false)
 				+ " maxTrueDouble=" + (Search.maxTrueDouble(x -> x <= 1.0 / 3) <= 1.0 / 3)
 				+ " reachDouble=" + (Math.abs(Search.reachDouble(1e20, x -> x * 3) * 3 / 1e20 - 1) < 1e-12));
 
