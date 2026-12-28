@@ -24,6 +24,7 @@ The owner writes in French: answer in French.
   Classes with `_` are never aggregated as dependencies, and cannot be imported.
 - Dependencies are found from `import` statements and same-package references: no `import static`, no
   project star imports (`import tools.x.*`).
+- No `main` in Tools: examples and tests go to Tools_Test (with `.txt` and `.out` files).
 - Everything ends up in one file: simple class names must be unique across Tools.
 - Keep dependencies minimal: each import pulls the whole class (and its imports) into the target file.
   E.g. `Scan` knows only Java types; `ScanL` adds `L`; conversions live in separate classes (`MapLs`).

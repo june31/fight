@@ -1,0 +1,11 @@
+UnionFind: true true false 3 2 [[0, 1], [2], [3, 4]]
+DijkstraLinkWGraph: 7 [a, c, b] null
+After a cut: 10 [a, b]
+Kruskal: 10 [(1,2:1), (2,0:2), (2,3:7)] true
+TopoSort: [wake, dress, go]
+Cycle: null StronglyConnected: [[3], [0, 1, 2]]
+MaxFlow: 5 3
+AStar: 9 10 scanned 10
+random: differences=0
+Negative: -2 true
+Long path: 200000

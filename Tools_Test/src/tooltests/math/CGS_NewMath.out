@@ -1,0 +1,9 @@
+inverse(3, 7): 5
+C(1000, 500): 159835829 C(5, 2): 10
+isPrime: true false false
+Sieve: 669 [2, 2, 2, 3, 3, 5]
+ChineseRemainder: [23,105] null
+LongestIncreasing: [1, 4, 5, 6]
+Fenwick: 15 20
+SegmentTreeLazy: 24 1 6
+random: differences=0

@@ -1,0 +1,4 @@
+ConvexHull: [(0:0), (4:0), (4:4), (0:4)]
+Polygon: 16.0 16.0 16 9
+contains: true false true
+random: differences=0

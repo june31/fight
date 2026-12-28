@@ -1,0 +1,5 @@
+KMP: [0, 2, 4] 3 4
+Trie: [car, card, care] 4 false true
+Levenshtein: 3
+LongestCommon: ace
+random: differences=0
